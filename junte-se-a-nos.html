@@ -1,295 +1,556 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Junte-se a Nós | EcoAmparo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --verde-escuro:#0c4a2e;
-  --verde-medio:#156e45;
-  --verde-destaque:#9ce62a;
-  --verde-destaque-hover:#86cc1e;
-  --texto-claro:#f1f5f9;
-  --texto-escuro:#1e293b;
-  --fundo-claro:#f6f3ea;
-  --branco:#ffffff;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--texto-escuro);background:var(--fundo-claro);line-height:1.7}
-img{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--verde-destaque);outline-offset:3px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junte-se a Nós | EcoAmparo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <style>
+    :root{
+      --verde-escuro:#0c4a2e;
+      --verde-medio:#156e45;
+      --verde-destaque:#9ce62a;
+      --verde-destaque-hover:#86cc1e;
+      --texto-claro:#f1f5f9;
+      --texto-escuro:#1e293b;
+      --fundo-claro:#f6f3ea;
+      --branco:#ffffff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:var(--texto-escuro);background:var(--fundo-claro);line-height:1.7}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--verde-destaque);outline-offset:3px}
 
-/* Topo */
-.topo{background:var(--verde-escuro);position:sticky;top:0;z-index:50}
-.topo-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:1.4rem;color:var(--branco);text-decoration:none}
-.logo span{color:var(--verde-destaque)}
-.menu{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
-.menu a{display:block;padding:8px 14px;border-radius:999px;color:var(--texto-claro);text-decoration:none;font-weight:600;font-size:.92rem;transition:background .2s,color .2s}
-.menu a:hover{background:rgba(255,255,255,.12)}
-.menu a.ativo{background:var(--verde-destaque);color:var(--verde-escuro)}
+    /* Topo */
+    .topo{background:var(--verde-escuro);position:sticky;top:0;z-index:50}
+    .topo-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:1.4rem;color:var(--branco);text-decoration:none}
+    .logo span{color:var(--verde-destaque)}
+    .menu{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+    .menu a{display:block;padding:8px 14px;border-radius:999px;color:var(--texto-claro);text-decoration:none;font-weight:600;font-size:.92rem;transition:background .2s,color .2s}
+    .menu a:hover{background:rgba(255,255,255,.12)}
+    .menu a.ativo{background:var(--verde-destaque);color:var(--verde-escuro)}
 
-/* Hero */
-.hero{background:linear-gradient(135deg,var(--verde-escuro),var(--verde-medio));color:var(--texto-claro);padding:90px 24px 80px;text-align:center}
-.hero-in{max-width:820px;margin:0 auto}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;font-weight:800;margin-bottom:22px}
-.hero p{font-size:1.1rem;opacity:.95;margin-bottom:14px}
-.btn{display:inline-block;background:var(--verde-destaque);color:var(--verde-escuro);font-family:inherit;font-weight:800;font-size:1rem;padding:14px 32px;border:none;border-radius:999px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
-.btn:hover{background:var(--verde-destaque-hover);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.hero .btn{margin-top:18px}
+    /* Hero */
+    .hero{background:linear-gradient(135deg,var(--verde-escuro),var(--verde-medio));color:var(--texto-claro);padding:90px 24px 80px;text-align:center}
+    .hero-in{max-width:820px;margin:0 auto}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;font-weight:800;margin-bottom:22px}
+    .hero p{font-size:1.1rem;opacity:.95;margin-bottom:14px}
+    .btn{display:inline-block;background:var(--verde-destaque);color:var(--verde-escuro);font-family:inherit;font-weight:800;font-size:1rem;padding:14px 32px;border:none;border-radius:999px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+    .btn:hover{background:var(--verde-destaque-hover);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+    .hero .btn{margin-top:18px}
 
-.secao{padding:80px 24px}
-.container{max-width:1100px;margin:0 auto}
-.titulo{text-align:center;font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;color:var(--verde-escuro);margin-bottom:14px;line-height:1.25}
-.subtitulo{text-align:center;max-width:720px;margin:0 auto 48px;font-size:1.05rem}
-.titulo::after{content:"";display:block;width:64px;height:5px;border-radius:5px;background:var(--verde-destaque);margin:14px auto 0}
+    .secao{padding:80px 24px}
+    .container{max-width:1100px;margin:0 auto}
+    .titulo{text-align:center;font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;color:var(--verde-escuro);margin-bottom:14px;line-height:1.25}
+    .subtitulo{text-align:center;max-width:720px;margin:0 auto 48px;font-size:1.05rem}
+    .titulo::after{content:"";display:block;width:64px;height:5px;border-radius:5px;background:var(--verde-destaque);margin:14px auto 0}
 
-/* Figuras */
-.figura{max-width:900px;margin:0 auto}
-.figura-box{aspect-ratio:16/8;border:3px dashed var(--verde-medio);border-radius:24px;background:rgba(21,110,69,.06);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--verde-medio);font-weight:700;overflow:hidden}
-.figura-box img{width:100%;height:100%;object-fit:cover}
-.figura-box small{display:block;font-weight:500;margin-top:6px;color:var(--texto-escuro);opacity:.75}
+    /* Figuras */
+    .figura{max-width:900px;margin:0 auto}
+    .figura-box{aspect-ratio:16/8;border:3px dashed var(--verde-medio);border-radius:24px;background:rgba(21,110,69,.06);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--verde-medio);font-weight:700;overflow:hidden}
+    .figura-box img{width:100%;height:100%;object-fit:cover}
+    .figura-box small{display:block;font-weight:500;margin-top:6px;color:var(--texto-escuro);opacity:.75}
 
-/* Perfis */
-.perfis{background:var(--verde-escuro);color:var(--texto-claro)}
-.perfis .titulo{color:var(--branco)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
-.card{background:var(--branco);color:var(--texto-escuro);border-radius:22px;padding:34px 30px;box-shadow:0 10px 30px rgba(0,0,0,.18);border-top:6px solid var(--verde-destaque);transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
-.card .icone{width:58px;height:58px;border-radius:16px;background:var(--verde-escuro);color:var(--verde-destaque);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.card .icone svg{width:30px;height:30px}
-.card h3{color:var(--verde-escuro);font-size:1.3rem;font-weight:800;margin-bottom:10px;line-height:1.3}
-.card > p{margin-bottom:16px;font-size:.98rem}
-.card ul{list-style:none;display:grid;gap:12px}
-.card li{position:relative;padding-left:28px;font-size:.95rem}
-.card li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--verde-destaque);box-shadow:0 0 0 3px rgba(12,74,46,.15)}
-.card li strong{color:var(--verde-medio)}
+    /* Perfis */
+    .perfis{background:var(--verde-escuro);color:var(--texto-claro)}
+    .perfis .titulo{color:var(--branco)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+    .card{background:var(--branco);color:var(--texto-escuro);border-radius:22px;padding:34px 30px;box-shadow:0 10px 30px rgba(0,0,0,.18);border-top:6px solid var(--verde-destaque);transition:transform .25s,box-shadow .25s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+    .card .icone{width:58px;height:58px;border-radius:16px;background:var(--verde-escuro);color:var(--verde-destaque);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+    .card .icone svg{width:30px;height:30px}
+    .card h3{color:var(--verde-escuro);font-size:1.3rem;font-weight:800;margin-bottom:10px;line-height:1.3}
+    .card > p{margin-bottom:16px;font-size:.98rem}
+    .card ul{list-style:none;display:grid;gap:12px}
+    .card li{position:relative;padding-left:28px;font-size:.95rem}
+    .card li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--verde-destaque);box-shadow:0 0 0 3px rgba(12,74,46,.15)}
+    .card li strong{color:var(--verde-medio)}
 
-/* Por que */
-.porque-box{background:var(--branco);border-radius:28px;padding:48px 40px;box-shadow:0 10px 30px rgba(12,74,46,.1);max-width:900px;margin:0 auto}
-.porque-box > p{text-align:center;margin-bottom:28px;font-size:1.05rem}
-.beneficios{display:grid;gap:16px}
-.beneficio{display:flex;gap:16px;align-items:flex-start;background:var(--fundo-claro);border-radius:16px;padding:18px 22px}
-.check{flex:0 0 34px;height:34px;border-radius:50%;background:var(--verde-escuro);color:var(--verde-destaque);display:flex;align-items:center;justify-content:center}
-.check svg{width:18px;height:18px}
-.beneficio p{font-weight:600}
+    /* Por que */
+    .porque-box{background:var(--branco);border-radius:28px;padding:48px 40px;box-shadow:0 10px 30px rgba(12,74,46,.1);max-width:900px;margin:0 auto}
+    .porque-box > p{text-align:center;margin-bottom:28px;font-size:1.05rem}
+    .beneficios{display:grid;gap:16px}
+    .beneficio{display:flex;gap:16px;align-items:flex-start;background:var(--fundo-claro);border-radius:16px;padding:18px 22px}
+    .check{flex:0 0 34px;height:34px;border-radius:50%;background:var(--verde-escuro);color:var(--verde-destaque);display:flex;align-items:center;justify-content:center}
+    .check svg{width:18px;height:18px}
+    .beneficio p{font-weight:600}
 
-/* Contato */
-.contato{background:linear-gradient(135deg,var(--verde-medio),var(--verde-escuro));color:var(--texto-claro)}
-.contato .titulo{color:var(--branco)}
-.form{background:var(--branco);color:var(--texto-escuro);max-width:760px;margin:0 auto;border-radius:26px;padding:42px 38px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:grid;gap:20px}
-.campo{display:grid;gap:6px}
-.campo label{font-weight:700;color:var(--verde-escuro);font-size:.95rem}
-.campo input,.campo select,.campo textarea{font-family:inherit;font-size:1rem;padding:13px 16px;border:2px solid #d5dcd8;border-radius:14px;background:var(--branco);color:var(--texto-escuro);transition:border-color .2s,box-shadow .2s;width:100%}
-.campo textarea{min-height:130px;resize:vertical}
-.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--verde-medio);box-shadow:0 0 0 4px rgba(156,230,42,.35)}
-.linha{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.form .btn{width:100%;padding:16px}
-.msg-ok{display:none;background:rgba(156,230,42,.25);border:2px solid var(--verde-destaque);color:var(--verde-escuro);border-radius:14px;padding:16px 20px;font-weight:700;text-align:center}
-.msg-ok.visivel{display:block}
-.duvidas{text-align:center;max-width:720px;margin:36px auto 0;font-size:1.02rem}
-.duvidas a{color:var(--verde-destaque);font-weight:700}
-.duvidas a:hover{color:var(--branco)}
+    /* Contato */
+    .contato{background:linear-gradient(135deg,var(--verde-medio),var(--verde-escuro));color:var(--texto-claro)}
+    .contato .titulo{color:var(--branco)}
+    .form{background:var(--branco);color:var(--texto-escuro);max-width:760px;margin:0 auto;border-radius:26px;padding:42px 38px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:grid;gap:20px}
+    .campo{display:grid;gap:6px}
+    .campo label{font-weight:700;color:var(--verde-escuro);font-size:.95rem}
+    .campo input,.campo select,.campo textarea{font-family:inherit;font-size:1rem;padding:13px 16px;border:2px solid #d5dcd8;border-radius:14px;background:var(--branco);color:var(--texto-escuro);transition:border-color .2s,box-shadow .2s;width:100%}
+    .campo textarea{min-height:130px;resize:vertical}
+    .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--verde-medio);box-shadow:0 0 0 4px rgba(156,230,42,.35)}
+    .linha{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .form .btn{width:100%;padding:16px}
+    .msg-ok{display:none;background:rgba(156,230,42,.25);border:2px solid var(--verde-destaque);color:var(--verde-escuro);border-radius:14px;padding:16px 20px;font-weight:700;text-align:center}
+    .msg-ok.visivel{display:block}
+    .duvidas{text-align:center;max-width:720px;margin:36px auto 0;font-size:1.02rem}
+    .duvidas a{color:var(--verde-destaque);font-weight:700}
+    .duvidas a:hover{color:var(--branco)}
 
-/* Rodapé */
-.rodape{background:var(--verde-escuro);color:var(--texto-claro);text-align:center;padding:34px 24px;font-size:.92rem;border-top:4px solid var(--verde-destaque)}
+    /* ===== Botão Voltar ao Topo ===== */
+    .btn-topo {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--verde-destaque);
+      color: var(--verde-escuro);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.2s;
+      z-index: 999;
+    }
 
-@media(max-width:700px){
-  .linha{grid-template-columns:1fr}
-  .form{padding:30px 22px}
-  .porque-box{padding:34px 22px}
-  .secao{padding:60px 20px}
-  .topo-in{justify-content:center}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+    .btn-topo:hover {
+      background-color: var(--verde-destaque-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    .rodape {
+        background: var(--verde-escuro);
+        color: var(--texto-claro);
+        padding: 70px 20px 0;
+        border-top: 5px solid var(--verde-destaque);
+    }
+
+    .rodape__container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.2fr;
+        gap: 40px;
+    }
+
+    .rodape__marca img {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        display: block;
+        padding: 8px 12px;
+        background: #fff;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .rodape__marca p {
+        line-height: 1.7;
+        color: rgba(241, 245, 249, 0.8);
+        max-width: 340px;
+    }
+
+    .rodape h4 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .rodape h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 36px;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--verde-destaque);
+    }
+
+    .rodape ul { list-style: none; }
+    .rodape li { margin-bottom: 11px; }
+
+    .rodape a {
+        color: rgba(241, 245, 249, 0.85);
+        text-decoration: none;
+        transition: color .25s ease, padding-left .25s ease;
+    }
+
+    .rodape ul a:hover {
+        color: var(--verde-destaque);
+        padding-left: 6px;
+    }
+
+    .rodape__contato li {
+        display: flex;
+        gap: 10px;
+        line-height: 1.5;
+        color: rgba(241, 245, 249, 0.85);
+    }
+
+    .rodape__contato a:hover { color: var(--verde-destaque); }
+
+    /* Redes sociais */
+    .rodape__redes {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .rodape__redes a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .rodape__redes a:hover {
+      background: var(--verde-destaque);
+      transform: translateY(-4px);
+    }
+
+    .rodape__redes svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      transition: fill .25s ease;
+    }
+
+    .rodape__redes a:hover svg { fill: var(--verde-escuro); }
+
+    /* Linha de direitos */
+    .rodape__copy {
+      max-width: 1100px;
+      margin: 50px auto 0;
+      padding: 22px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      font-size: .9rem;
+      color: rgba(241, 245, 249, 0.7);
+    }
+
+    .rodape{background:var(--verde-escuro);color:var(--texto-claro);text-align:center;padding:34px 24px;font-size:.92rem;border-top:4px solid var(--verde-destaque)}
+
+    /* Responsividade */
+
+    @media(max-width:700px){
+      .linha{grid-template-columns:1fr}
+      .form{padding:30px 22px}
+      .porque-box{padding:34px 22px}
+      .secao{padding:60px 20px}
+      .topo-in{justify-content:center}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+    @media (max-width: 860px) {
+      .rodape__container { grid-template-columns: 1fr 1fr; }
+      .rodape__marca { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 800px) {
+      .rodape { padding-top: 50px; }
+      .rodape__container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        align-items: center;
+        gap: 34px;
+      }
+      .rodape__marca {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .rodape__marca p { margin: 0 auto; }
+      .rodape h4::after { left: 50%; transform: translateX(-50%); }
+      .rodape__contato li { justify-content: center; }
+      .rodape__redes { justify-content: center; }
+      .rodape ul a:hover { padding-left: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .rodape__container { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- Topo: ajuste os links conforme o seu menu real -->
-<header class="topo">
-  <div class="topo-in">
-    <a class="logo" href="index.html" aria-label="EcoAmparo – página inicial">
+  <!-- Topo: ajuste os links conforme o seu menu real -->
+  <header class="topo">
+    <div class="topo-in">
+      <a class="logo" href="index.html" aria-label="EcoAmparo – página inicial">
+          <img src="img/logo-ecoamparo.png" alt="Logo Cooperativa EcoAmparo" onerror="this.style.display='none'">
+        </a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="quem-somos.html">Quem somos</a></li>
+          <li><a href="nossa-historia.html">Nossa História</a></li>
+          <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a class="ativo" href="junte-se-a-nos.html">Junte-se a nós</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Abertura -->
+  <section class="hero">
+    <div class="hero-in">
+      <h1>Junte-se a Nós: Vamos Transformar o Futuro Juntos</h1>
+      <p>A preservação do meio ambiente e a educação ambiental são responsabilidades compartilhadas. Acreditamos que o verdadeiro impacto acontece quando pessoas, empresas e indústrias caminham na mesma direção.</p>
+      <p>Seja você um cidadão engajado, uma pequena empresa ou uma grande indústria, existe um espaço para você fazer parte dessa transformação.</p>
+      <a class="btn" href="#contato">Quero fazer parte</a>
+    </div>
+  </section>
+
+  <!-- Figura 1 -->
+  <section class="secao" style="padding-bottom:0">
+    <div class="figura">
+      <div class="figura-box" id="figura1">
+        <!-- Para usar sua imagem, troque todo o conteúdo desta div por: <img src="imagens/figura1.jpg" alt="Pessoas trabalhando juntas em uma ação ambiental"> -->
+        <div>[ESPAÇO PARA FIGURA 1]<small>Sugestão: pessoas diversas em uma ação ambiental (plantio de árvores ou limpeza de parque), ou uma imagem que simbolize parceria entre natureza e negócios.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como fazer parte -->
+  <section class="secao perfis" style="margin-top:80px">
+    <div class="container">
+      <h2 class="titulo">Como você pode fazer parte?</h2>
+      <p class="subtitulo">Entendemos que cada setor da sociedade tem um papel único e valioso na construção de um mundo mais sustentável. Escolha o perfil que mais se identifica com você:</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M22 21v-2a4 4 0 0 0-3-3.8"/></svg>
+          </div>
+          <h3>Para Pessoas e Voluntários</h3>
+          <p>Você acredita no poder da educação e quer fazer a diferença na sua comunidade? Torne-se um membro ativo da nossa rede.</p>
+          <ul>
+            <li><strong>Compartilhe conhecimento:</strong> ajude a divulgar nossos materiais educativos e campanhas de conscientização.</li>
+            <li><strong>Participe de ações:</strong> fique por dentro de eventos, mutirões e projetos locais.</li>
+            <li><strong>Seja um multiplicador:</strong> leve as práticas sustentáveis para sua casa, escola ou bairro.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-6h4v6"/></svg>
+          </div>
+          <h3>Para Empresas e Comércios</h3>
+          <p>Consumidores estão cada vez mais atentos às marcas que apoiam. Associe sua empresa a uma causa real e transparente.</p>
+          <ul>
+            <li><strong>Apoio a projetos:</strong> patrocine iniciativas de educação ambiental e gestão de resíduos.</li>
+            <li><strong>Engajamento interno:</strong> leve palestras e treinamentos sobre sustentabilidade para seus colaboradores.</li>
+            <li><strong>Selo de compromisso:</strong> mostre aos seus clientes que o seu negócio se preocupa com o futuro do planeta.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M4 21V10l6 4v-4l6 4V6h4v15"/><path d="M8 17h1M13 17h1M17 17h1"/></svg>
+          </div>
+          <h3>Para Indústrias</h3>
+          <p>O setor industrial tem um papel fundamental na inovação, na logística reversa e na redução de impactos ambientais.</p>
+          <ul>
+            <li><strong>Parcerias estratégicas:</strong> desenvolva projetos conjuntos focados em economia circular e destinação correta de resíduos.</li>
+            <li><strong>Responsabilidade socioambiental:</strong> fortaleça suas práticas de ESG (Ambiental, Social e Governança) com ações práticas na comunidade.</li>
+            <li><strong>Inovação sustentável:</strong> colabore com soluções que unam produtividade e respeito à natureza.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Figura 2 -->
+  <section class="secao" style="padding-bottom:0">
+    <div class="figura">
+      <div class="figura-box" id="figura2">
+        <!-- Para usar sua imagem, troque todo o conteúdo desta div por: <img src="imagens/figura2.jpg" alt="Pessoas, comércio e indústria conectados por folhas verdes"> -->
+        <div>[ESPAÇO PARA FIGURA 2]<small>Sugestão: ícone ou ilustração moderna com casa/pessoa, prédio comercial e fábrica conectados por folhas verdes ou símbolo de reciclagem.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que -->
+  <section class="secao">
+    <div class="container">
+      <h2 class="titulo">Por que se tornar um membro ou parceiro?</h2>
+      <div class="porque-box">
+        <p>Ao caminhar conosco, você não apenas contribui para um planeta mais limpo, mas também fortalece uma rede de apoio mútuo. Juntos, conseguimos:</p>
+        <div class="beneficios">
+          <div class="beneficio"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p>Ampliar o alcance da educação ambiental para mais pessoas e regiões.</p></div>
+          <div class="beneficio"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p>Criar soluções práticas para o problema do lixo e do consumo excessivo.</p></div>
+          <div class="beneficio"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p>Gerar impacto positivo real e mensurável na sociedade.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="secao contato" id="contato">
+    <div class="container">
+      <h2 class="titulo">Entre em Contato e Faça Parte!</h2>
+      <p class="subtitulo">Quer saber mais sobre como funciona nossa rede de membros, propor uma parceria corporativa ou tirar dúvidas? Preencha os dados abaixo ou fale diretamente com a nossa equipe.</p>
+
+      <!-- Troque action pelo endereço do seu serviço de formulário (ex.: Formspree) ou do seu back-end -->
+      <form class="form" id="formContato" action="#" method="post" novalidate>
+        <div class="campo">
+          <label for="nome">Nome completo / Nome da Empresa</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="linha">
+          <div class="campo">
+            <label for="email">E-mail para contato</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(19) 90000-0000">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="perfil">Você deseja participar como:</label>
+          <select id="perfil" name="perfil" required>
+            <option value="">Selecione uma opção</option>
+            <option>Pessoa Física / Voluntário</option>
+            <option>Empresa / Comércio</option>
+            <option>Indústria</option>
+            <option>Instituição de Ensino</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Conte brevemente como gostaria de contribuir ou qual parceria tem em mente"></textarea>
+        </div>
+        <button type="submit" class="btn">Quero Fazer Parte</button>
+        <div class="msg-ok" id="msgOk" role="status">Obrigado! Recebemos seus dados e entraremos em contato em breve.</div>
+      </form>
+
+      <p class="duvidas">Dúvidas? Envie um e-mail diretamente para <a href="mailto:seu-email@seudominio.com.br">seu-email@seudominio.com.br</a> ou chame no <a href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener">WhatsApp</a>. Estamos ansiosos para construir essa mudança com você!</p>
+    </div>
+  </section>
+
+  <!-- Botão flutuante para voltar ao topo -->
+  <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo">↑</button>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="rodape" id="contato">
+    <div class="rodape__container">
+
+    <div class="rodape__marca">
         <img src="img/logo-ecoamparo.png" alt="Logo Cooperativa EcoAmparo" onerror="this.style.display='none'">
-      </a>
-    <nav aria-label="Menu principal">
-      <ul class="menu">
-        <li><a href="index.html">Início</a></li>
+        <p>
+        Cooperativa de reciclados trabalhando pela conscientização da comunidade
+        e por um futuro mais verde e saudável em Amparo e região.
+        </p>
+        <div class="rodape__redes">
+        <!-- Troque o href pelos links reais -->
+        <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.2 6z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.9a20 20 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1v2.6H7.7v3.3h2.8V22h3z"/></svg>
+        </a>
+        <a href="#" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300a.5.5 0 0 0 0-.5c-.1-.1-.6-1.400-.8-1.900s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></svg>
+        </a>
+        </div>
+    </div>
+
+    <div>
+        <h4>Navegue</h4>
+        <ul>
         <li><a href="quem-somos.html">Quem somos</a></li>
-        <li><a href="nossa-historia.html">Nossa História</a></li>
+        <li><a href="nossa-historia.html">Nossa história</a></li>
         <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
+        <li><a href="#">Educação Ambiental</a></li>
         <li><a href="projetos.html">Projetos</a></li>
-        <li><a class="ativo" href="junte-se-a-nos.html">Junte-se a nós</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<!-- Abertura -->
-<section class="hero">
-  <div class="hero-in">
-    <h1>Junte-se a Nós: Vamos Transformar o Futuro Juntos</h1>
-    <p>A preservação do meio ambiente e a educação ambiental são responsabilidades compartilhadas. Acreditamos que o verdadeiro impacto acontece quando pessoas, empresas e indústrias caminham na mesma direção.</p>
-    <p>Seja você um cidadão engajado, uma pequena empresa ou uma grande indústria, existe um espaço para você fazer parte dessa transformação.</p>
-    <a class="btn" href="#contato">Quero fazer parte</a>
-  </div>
-</section>
-
-<!-- Figura 1 -->
-<section class="secao" style="padding-bottom:0">
-  <div class="figura">
-    <div class="figura-box" id="figura1">
-      <!-- Para usar sua imagem, troque todo o conteúdo desta div por: <img src="imagens/figura1.jpg" alt="Pessoas trabalhando juntas em uma ação ambiental"> -->
-      <div>[ESPAÇO PARA FIGURA 1]<small>Sugestão: pessoas diversas em uma ação ambiental (plantio de árvores ou limpeza de parque), ou uma imagem que simbolize parceria entre natureza e negócios.</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- Como fazer parte -->
-<section class="secao perfis" style="margin-top:80px">
-  <div class="container">
-    <h2 class="titulo">Como você pode fazer parte?</h2>
-    <p class="subtitulo">Entendemos que cada setor da sociedade tem um papel único e valioso na construção de um mundo mais sustentável. Escolha o perfil que mais se identifica com você:</p>
-
-    <div class="grid">
-      <article class="card">
-        <div class="icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M22 21v-2a4 4 0 0 0-3-3.8"/></svg>
-        </div>
-        <h3>Para Pessoas e Voluntários</h3>
-        <p>Você acredita no poder da educação e quer fazer a diferença na sua comunidade? Torne-se um membro ativo da nossa rede.</p>
-        <ul>
-          <li><strong>Compartilhe conhecimento:</strong> ajude a divulgar nossos materiais educativos e campanhas de conscientização.</li>
-          <li><strong>Participe de ações:</strong> fique por dentro de eventos, mutirões e projetos locais.</li>
-          <li><strong>Seja um multiplicador:</strong> leve as práticas sustentáveis para sua casa, escola ou bairro.</li>
+        <li><a href="transparencia.html">Transparência</a></li>
         </ul>
-      </article>
+    </div>
 
-      <article class="card">
-        <div class="icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-6h4v6"/></svg>
-        </div>
-        <h3>Para Empresas e Comércios</h3>
-        <p>Consumidores estão cada vez mais atentos às marcas que apoiam. Associe sua empresa a uma causa real e transparente.</p>
-        <ul>
-          <li><strong>Apoio a projetos:</strong> patrocine iniciativas de educação ambiental e gestão de resíduos.</li>
-          <li><strong>Engajamento interno:</strong> leve palestras e treinamentos sobre sustentabilidade para seus colaboradores.</li>
-          <li><strong>Selo de compromisso:</strong> mostre aos seus clientes que o seu negócio se preocupa com o futuro do planeta.</li>
+    <div>
+        <h4>Contato</h4>
+        <ul class="rodape__contato">
+        <!-- Troque pelos dados reais da cooperativa -->
+        <li>📍 <span>Endereço da cooperativa, Amparo – SP</span></li>
+        <li>📞 <a href="tel:+5519000000000">(19) 0000-0000</a></li>
+        <li>✉️ <a href="mailto:contato@ecoamparo.com.br">contato@ecoamparo.com.br</a></li>
         </ul>
-      </article>
-
-      <article class="card">
-        <div class="icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M4 21V10l6 4v-4l6 4V6h4v15"/><path d="M8 17h1M13 17h1M17 17h1"/></svg>
-        </div>
-        <h3>Para Indústrias</h3>
-        <p>O setor industrial tem um papel fundamental na inovação, na logística reversa e na redução de impactos ambientais.</p>
-        <ul>
-          <li><strong>Parcerias estratégicas:</strong> desenvolva projetos conjuntos focados em economia circular e destinação correta de resíduos.</li>
-          <li><strong>Responsabilidade socioambiental:</strong> fortaleça suas práticas de ESG (Ambiental, Social e Governança) com ações práticas na comunidade.</li>
-          <li><strong>Inovação sustentável:</strong> colabore com soluções que unam produtividade e respeito à natureza.</li>
-        </ul>
-      </article>
     </div>
-  </div>
-</section>
 
-<!-- Figura 2 -->
-<section class="secao" style="padding-bottom:0">
-  <div class="figura">
-    <div class="figura-box" id="figura2">
-      <!-- Para usar sua imagem, troque todo o conteúdo desta div por: <img src="imagens/figura2.jpg" alt="Pessoas, comércio e indústria conectados por folhas verdes"> -->
-      <div>[ESPAÇO PARA FIGURA 2]<small>Sugestão: ícone ou ilustração moderna com casa/pessoa, prédio comercial e fábrica conectados por folhas verdes ou símbolo de reciclagem.</small></div>
     </div>
-  </div>
-</section>
 
-<!-- Por que -->
-<section class="secao">
-  <div class="container">
-    <h2 class="titulo">Por que se tornar um membro ou parceiro?</h2>
-    <div class="porque-box">
-      <p>Ao caminhar conosco, você não apenas contribui para um planeta mais limpo, mas também fortalece uma rede de apoio mútuo. Juntos, conseguimos:</p>
-      <div class="beneficios">
-        <div class="beneficio"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p>Ampliar o alcance da educação ambiental para mais pessoas e regiões.</p></div>
-        <div class="beneficio"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p>Criar soluções práticas para o problema do lixo e do consumo excessivo.</p></div>
-        <div class="beneficio"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p>Gerar impacto positivo real e mensurável na sociedade.</p></div>
-      </div>
+    <div class="rodape__copy">
+    © <span id="ano">2026</span> EcoAmparo – Todos os direitos reservados.
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- Contato -->
-<section class="secao contato" id="contato">
-  <div class="container">
-    <h2 class="titulo">Entre em Contato e Faça Parte!</h2>
-    <p class="subtitulo">Quer saber mais sobre como funciona nossa rede de membros, propor uma parceria corporativa ou tirar dúvidas? Preencha os dados abaixo ou fale diretamente com a nossa equipe.</p>
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
 
-    <!-- Troque action pelo endereço do seu serviço de formulário (ex.: Formspree) ou do seu back-end -->
-    <form class="form" id="formContato" action="#" method="post" novalidate>
-      <div class="campo">
-        <label for="nome">Nome completo / Nome da Empresa</label>
-        <input type="text" id="nome" name="nome" autocomplete="name" required>
-      </div>
-      <div class="linha">
-        <div class="campo">
-          <label for="email">E-mail para contato</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-        <div class="campo">
-          <label for="telefone">Telefone / WhatsApp</label>
-          <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(19) 90000-0000">
-        </div>
-      </div>
-      <div class="campo">
-        <label for="perfil">Você deseja participar como:</label>
-        <select id="perfil" name="perfil" required>
-          <option value="">Selecione uma opção</option>
-          <option>Pessoa Física / Voluntário</option>
-          <option>Empresa / Comércio</option>
-          <option>Indústria</option>
-          <option>Instituição de Ensino</option>
-        </select>
-      </div>
-      <div class="campo">
-        <label for="mensagem">Mensagem</label>
-        <textarea id="mensagem" name="mensagem" placeholder="Conte brevemente como gostaria de contribuir ou qual parceria tem em mente"></textarea>
-      </div>
-      <button type="submit" class="btn">Quero Fazer Parte</button>
-      <div class="msg-ok" id="msgOk" role="status">Obrigado! Recebemos seus dados e entraremos em contato em breve.</div>
-    </form>
+    const form = document.getElementById('formContato');
+    const msgOk = document.getElementById('msgOk');
 
-    <p class="duvidas">Dúvidas? Envie um e-mail diretamente para <a href="mailto:seu-email@seudominio.com.br">seu-email@seudominio.com.br</a> ou chame no <a href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener">WhatsApp</a>. Estamos ansiosos para construir essa mudança com você!</p>
-  </div>
-</section>
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      // Aqui você pode enviar os dados com fetch() para o seu serviço de formulário.
+      msgOk.classList.add('visivel');
+      form.reset();
+      msgOk.scrollIntoView({behavior:'smooth', block:'center'});
+    });
 
-<footer class="rodape">
-  <p>© <span id="ano"></span> EcoAmparo — Cooperativa de Reciclados. Todos os direitos reservados.</p>
-</footer>
+    // Menu em celular
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      menuBtn.setAttribute('aria-expanded', aberto);
+    });
 
-<script>
-document.getElementById('ano').textContent = new Date().getFullYear();
+    // Gravuras: se a imagem carregar, esconde o espaço reservado; se não, mantém o aviso
+    document.querySelectorAll('.gravura img').forEach(img => {
+    const figura = img.closest('.gravura');
+    const mostrar = () => figura.classList.add('tem-imagem');
+    const esconder = () => { img.style.display = 'none'; };
+    if (img.complete && img.naturalWidth > 0) mostrar();
+    img.addEventListener('load', mostrar);
+    img.addEventListener('error', esconder);
+    });
 
-const form = document.getElementById('formContato');
-const msgOk = document.getElementById('msgOk');
+    // Mostra o botão de voltar ao topo ao rolar a página
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        btnTopo.style.display = 'flex';
+      } else {
+        btnTopo.style.display = 'none';
+      }
+    });
 
-form.addEventListener('submit', function(e){
-  e.preventDefault();
-  if(!form.checkValidity()){
-    form.reportValidity();
-    return;
-  }
-  // Aqui você pode enviar os dados com fetch() para o seu serviço de formulário.
-  msgOk.classList.add('visivel');
-  form.reset();
-  msgOk.scrollIntoView({behavior:'smooth', block:'center'});
-});
-</script>
+    btnTopo.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+  </script>
 </body>
 </html>
