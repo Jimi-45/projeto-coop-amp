@@ -58,19 +58,33 @@
       min-height: 72px;
     }
 
-    .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 800; font-size: 1.2rem; }
-    .logo img { height: 44px; width: auto; }
-    .logo span { color: var(--verde-destaque); }
+    .logo { align-items: center; gap: .6rem; text-decoration: none; }
+    .logo {
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo img {
+      height: 65px;
+      display: block;
+    }
+    
     .menu { display: flex; align-items: center; gap: .25rem; list-style: none; }         
     .menu a {
       display: block;
       white-space: nowrap; /* Impede que o texto quebre em duas linhas */
-      padding: .5rem .75rem;
+      padding: .55rem .95rem;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
-      font-size: .9rem;
+      font-size: .97rem;
       transition: background .2s, color .2s;
+      padding: .5rem .75rem;
+      font-size: .9rem;
     }
 
     .menu a:hover { background: rgba(255,255,255,.12); }
@@ -445,36 +459,25 @@
     .btn-topo.visivel { opacity: 1; visibility: visible; transform: none; }
     .btn-topo:hover { background: var(--verde-destaque-hover); }
 
-    /* ===== Responsividade (do maior para o menor) ===== */
+    /* ===== Responsividade ===== */
 
     /* Menu: com 8 itens, vira botão "Menu" antes de estourar a largura */
-    @media (max-width: 1180px) {
+    @media (max-width: 860px) {
       .menu-btn { display: block; }
-
       .menu {
         display: none;
         position: absolute;
-        top: 100%;
+        top: 72px;
         left: 0;
         right: 0;
         flex-direction: column;
-        align-items: stretch;
-        gap: .25rem;
         background: var(--fundo-menu);
-        padding: .75rem 2.5%;
-        border-top: 1px solid rgba(255, 255, 255, .15);
-        box-shadow: 0 12px 24px rgba(0, 0, 0, .25);
-        max-height: calc(100vh - 72px);
-        overflow-y: auto;
+        padding: .6rem 4% 1.2rem;
       }
       .menu.aberto { display: flex; }
-
-      .menu a {
-        white-space: normal;
-        padding: .85rem 1rem;
-        border-radius: 10px;
-        font-size: 1rem;
-      }
+      .materiais { grid-template-columns: repeat(2, 1fr); }
+      .grade-especiais { grid-template-columns: repeat(2, 1fr); }
+      .ponto { grid-template-columns: 1fr; }
     }
 
     /* Tablet e acima */

@@ -20,34 +20,81 @@
     --bege: #f6f3ea;
     --raio: 16px;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--texto-escuro);
-    background: var(--bege);
+    background: var(--fundo-claro);
     line-height: 1.7;
+    font-size: 1.05rem;
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--verde-destaque); outline-offset: 3px; }
 
-  /* ===== Cabeçalho (ajuste o logo e os links para os do seu site) ===== */
+  .container { width: min(1240px, 95%); margin-inline: auto; }
+  .texto { max-width: 68ch; }
+  
+  /* ===== Cabeçalho / menu ===== */
   .topo {
     background: var(--fundo-menu);
     color: var(--texto-claro);
-    position: sticky; top: 0; z-index: 50;
-    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
-  .topo-interno {
-    max-width: 1180px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  .topo .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 72px;
   }
-  .logo { font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -.3px; }
-  .logo span { color: var(--verde-destaque); }
-  .menu { display: flex; gap: 22px; flex-wrap: wrap; list-style: none; }
-  .menu a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
-  .menu a:hover, .menu a.ativo { color: var(--verde-destaque); border-color: var(--verde-destaque); }
+
+  .logo { align-items: center; gap: .6rem; text-decoration: none; }
+  .logo {
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .logo img {
+    height: 65px;
+    display: block;
+  }
+  
+  .menu { display: flex; align-items: center; gap: .25rem; list-style: none; }         
+  .menu a {
+    display: block;
+    white-space: nowrap; /* Impede que o texto quebre em duas linhas */
+    padding: .55rem .95rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .97rem;
+    transition: background .2s, color .2s;
+    padding: .5rem .75rem;
+    font-size: .9rem;
+  }
+
+  .menu a:hover { background: rgba(255,255,255,.12); }
+  .menu a[aria-current="page"] { background: var(--verde-destaque); color: var(--verde-escuro); }
+  .menu-btn {
+    display: none;
+    background: none;
+    border: 2px solid var(--texto-claro);
+    color: var(--texto-claro);
+    border-radius: 10px;
+    padding: .4rem .7rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
 
   /* ===== Hero ===== */
   .hero {
@@ -77,7 +124,8 @@
   .secao { padding: 80px 24px; }
   .secao.escura { background: var(--verde-escuro); color: var(--texto-claro); }
   .secao.branca { background: #fff; }
-  .container { max-width: 1100px; margin: 0 auto; }
+  .container-importancia { max-width: 1100px; margin: 0 auto; }
+  .container-5r { max-width: 1100px; margin: 0 auto; }
   .titulo { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; color: var(--verde-escuro); line-height: 1.25; margin-bottom: 18px; }
   .escura .titulo { color: var(--texto-claro); }
   .titulo::after { content: ""; display: block; width: 64px; height: 5px; border-radius: 3px; background: var(--verde-destaque); margin-top: 14px; }
@@ -403,7 +451,7 @@
 
     <!-- Importância e lixo -->
     <section class="secao branca" id="meio-ambiente">
-      <div class="container">
+      <div class="container-importancia">
         <div class="dividida inversa">
           <figure class="figura">
             <div class="moldura">
@@ -442,7 +490,7 @@
 
     <!-- 5 Rs -->
     <section class="secao escura" id="o-que-fazer">
-      <div class="container">
+      <div class="container-5r">
         <h2 class="titulo">O que podemos fazer para contribuir?</h2>
         <p style="max-width:70ch">A mudança começa dentro de casa e nas nossas atitudes diárias. Confira práticas simples que você pode adotar hoje mesmo. Comece aplicando os 5 Rs da Sustentabilidade:</p>
         <div class="rs">
