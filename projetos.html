@@ -10,62 +10,51 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <style>
   :root {
-      --verde-escuro: #0c4a2e;
-      --verde-medio: #156e45;
-      --verde-destaque: #9ce62a;
-      --verde-destaque-hover: #86cc1e;
-      --texto-claro: #f4f8f1;
-      --texto-escuro: #1e293b;
-      --fundo-menu: #0c4a2e;
-      --fundo-claro: #f6f3ea;
-      --laranja: #e8710a;
-      --laranja-claro: #fff1e0;
-      --raio: 14px;
+    --verde-escuro: #0c4a2e;
+    --verde-medio: #156e45;
+    --verde-destaque: #9ce62a;
+    --verde-destaque-hover: #86cc1e;
+    --texto-claro: #f4f8f1;
+    --texto-escuro: #1e293b;
+    --fundo-menu: #0c4a2e;
+    --fundo-claro: #f6f3ea;
+    --laranja: #e8710a;
+    --laranja-claro: #fff1e0;
+    --raio: 14px;
     }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,sans-serif;
     color: var(--texto-escuro);
     background: var(--fundo-claro);
     line-height: 1.7;
     font-size: 1.05rem;
   }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--verde-destaque); outline-offset: 3px; }
-
-  .container { width: min(1240px, 95%); margin-inline: auto; }
-  .texto { max-width: 68ch; }
-
-
-
-  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 800; font-size: 1.2rem; }
-  .logo img { height: 44px; width: auto; }
-  .logo span { color: var(--verde-destaque); }
-  .menu { display: flex; gap: .4rem; list-style: none; }
-  .menu a {
+  img {
+    max-width: 100%;
     display: block;
-    padding: .55rem .95rem;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: .97rem;
-    transition: background .2s, color .2s;
   }
-  .menu a:hover { background: rgba(255,255,255,.12); }
-  .menu a[aria-current="page"] { background: var(--verde-destaque); color: var(--verde-escuro); }
-  .menu-btn {
-    display: none;
-    background: none;
-    border: 2px solid var(--texto-claro);
-    color: var(--texto-claro);
-    border-radius: 10px;
-    padding: .4rem .7rem;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
+
+  a {color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--verde-destaque);
+    outline-offset: 3px;
+  }
+
+  .container-foto {width: min(1240px, 95%);
+    margin-inline: auto;
+  }
+
+  .texto {max-width: 68ch;
   }
 
   /* ===== Cabeçalho / menu ===== */
@@ -76,18 +65,43 @@
     top: 0;
     z-index: 50;
   }
-  .topo .container {
+  .topo .container-foto {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     min-height: 72px;
+
+    width: min(1240px, 95%);   /* limita a largura */
+    margin-inline: auto;       /* centraliza */
   }
 
-  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 800; font-size: 1.2rem; }
-  .logo img { height: 44px; width: auto; }
-  .logo span { color: var(--verde-destaque); }
-  .menu { display: flex; align-items: center; gap: .25rem; list-style: none; }         
+  .logo {
+    align-items: center;
+    gap: .6rem;
+    text-decoration: none;
+  }
+
+  .logo {
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .logo img {
+    height: 65px;
+    display: block;
+  }
+  
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    list-style: none;
+  }         
   .menu a {
     display: block;
     white-space: nowrap; /* Impede que o texto quebre em duas linhas */
@@ -101,8 +115,15 @@
     font-size: .9rem;
   }
 
-  .menu a:hover { background: rgba(255,255,255,.12); }
-  .menu a[aria-current="page"] { background: var(--verde-destaque); color: var(--verde-escuro); }
+  .menu a:hover {
+    background: rgba(255,255,255,.12);
+  }
+
+  .menu a[aria-current="page"] {
+    background: var(--verde-destaque);
+    color: var(--verde-escuro);
+  }
+
   .menu-btn {
     display: none;
     background: none;
@@ -120,6 +141,7 @@
     background: var(--verde-escuro);
     color: var(--texto-claro);
     padding: 72px 24px 96px;
+    margin-bottom: 25px;
   }
   .cabecalho-conteudo { max-width: 960px; margin: 0 auto; }
   .cabecalho h1 {
@@ -475,7 +497,7 @@
 
 <!-- ===== Cabeçalho ===== -->
   <header class="topo">
-    <div class="container">
+    <div class="container-foto">
       <a class="logo" href="index.html" aria-label="EcoAmparo – página inicial">
         <img src="img/logo-ecoamparo.png" alt="Logo Cooperativa EcoAmparo" onerror="this.style.display='none'">
       </a>

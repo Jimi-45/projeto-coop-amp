@@ -37,7 +37,6 @@
     :focus-visible { outline: 3px solid var(--verde-destaque); outline-offset: 3px; }
 
     .container { width: min(1240px, 95%); margin-inline: auto; }
-
     .texto { max-width: 68ch; }
   
   /* ===== Cabeçalho / menu ===== */
@@ -56,9 +55,20 @@
     min-height: 72px;
   }
 
-  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 800; font-size: 1.2rem; }
-  .logo img { height: 44px; width: auto; }
-  .logo span { color: var(--verde-destaque); }
+  .logo { align-items: center; gap: .6rem; text-decoration: none; }
+  .logo {
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .logo img {
+    height: 65px;
+    display: block;
+  }
   .menu { display: flex; align-items: center; gap: .25rem; list-style: none; }         
   .menu a {
     display: block;
@@ -88,14 +98,46 @@
   }
 
   /* Banner da página */
-  .hero {background:linear-gradient(135deg,var(--verde-escuro),var(--verde-medio));color:var(--texto-claro);padding:72px 24px 80px;text-align:center}
-  .hero h1 {font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:14px}
-  .hero p {max-width:680px;margin:0 auto;font-size:1.1rem;opacity:.92}
+  .hero {background:linear-gradient(135deg,var(--verde-escuro),var(--verde-medio));   
+    color:var(--texto-claro);
+    padding:72px 24px 80px;
+    text-align:left
+  }
 
-  .caixa {max-width:1080px;margin:0 auto;padding:0 24px}
-  section {padding:64px 0}
-  h2 {font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--verde-escuro);margin-bottom:10px}
-  .sub {max-width:640px;margin-bottom:32px;color:#475569}
+  .hero h1 {
+    font-size:clamp(2rem,5vw,3.2rem);
+    font-weight:800;
+    margin-bottom:14px
+  }
+
+  .hero p {
+    max-width:680px;
+    margin:0 auto;
+    font-size:1.1rem;
+    opacity:.92
+  }
+
+  .caixa {
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px
+  }
+  section {
+    padding:64px 0
+  }
+
+  h2 {
+    font-size:clamp(1.5rem,3vw,2rem);
+    font-weight:800;
+    color:var(--verde-escuro);
+    margin-bottom:10px
+  }
+
+  .sub {
+    max-width:640px;
+    margin-bottom:32px;
+    color:#475569
+  }
 
   /* Cards de categorias */
   .cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
