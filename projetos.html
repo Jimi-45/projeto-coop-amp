@@ -143,12 +143,18 @@
     padding: 72px 24px 96px;
     margin-bottom: 25px;
   }
-  .cabecalho-conteudo { max-width: 960px; margin: 0 auto; }
+  .cabecalho-conteudo {
+    max-width: 960px;
+    margin: 0 auto;
+  }
   .cabecalho h1 {
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 800;
     line-height: 1.12;
     max-width: 18ch;
+  }
+  .cabecalho h1 span {
+    color: var(--verde-destaque);
   }
   .cabecalho p {
     margin-top: 20px;
@@ -239,24 +245,64 @@
     align-items: center;
     justify-content: space-between;
   }
-  summary::-webkit-details-marker { display: none; }
+
+  summary::-webkit-details-marker { display: none;
+  }
+
   summary::after {
     content: "+";
     font-size: 1.5rem;
     line-height: 1;
     transition: transform .25s ease;
   }
-  details[open] summary::after { transform: rotate(45deg); }
-  summary:focus-visible { outline: 3px solid var(--verde-destaque); outline-offset: 4px; border-radius: 4px; }
 
-  dl { margin-top: 12px; display: grid; gap: 14px; }
-  dl div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
-  dt { font-weight: 700; color: var(--verde-escuro); }
-  dd { word-break: break-word; }
-  dd.destaque { font-weight: 800; color: var(--verde-medio); }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
 
-  .conteudo-detalhes { animation: abrir .3s ease; }
-  @keyframes abrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  summary:focus-visible {
+    outline: 3px solid var(--verde-destaque);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  dl { margin-top: 12px;
+    display: grid;
+    gap: 14px;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+  }
+
+  dt {
+    font-weight: 700;
+    color: var(--verde-escuro);
+  }
+
+  dd {
+    word-break: break-word;
+  }
+
+  dd.destaque { font-weight: 800;
+    color: var(--verde-medio);
+  }
+
+  .conteudo-detalhes {
+    animation: abrir .3s ease;
+  }
+
+  @keyframes abrir {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    } to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   /* ===== Botão Voltar ao Topo ===== */
   .btn-topo {
@@ -406,15 +452,34 @@
   /* ===== Animação de entrada (só na abertura) ===== */
 
   @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .abertura .container > * { animation: entrar .7s ease both; }
-  .abertura .container > *:nth-child(2) { animation-delay: .12s; }
-  .abertura .container > *:nth-child(3) { animation-delay: .24s; }
+  .cabecalho .cabecalho-conteudo > * { animation: entrar .7s ease both; }
+  .cabecalho .cabecalho-conteudo > *:nth-child(2) { animation-delay: .12s; }
+  .cabecalho .cabecalho-conteudo > *:nth-child(3) { animation-delay: .24s; }
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 
   /* ===== Responsivo ===== */
+  @media (max-width: 860px) {
+    .menu-btn { display: block; }
+    .menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: var(--verde-escuro);
+      padding: .6rem 4% 1.2rem;
+    }
+    .menu.aberto { display: flex;}
+    .materiais { grid-template-columns: repeat(2, 1fr); }
+    .grade-especiais { grid-template-columns: repeat(2, 1fr); }
+    .ponto { grid-template-columns: 1fr; }
+    .cabecalho { margin-bottom: 90px; }
+  }
+
 
   @media (max-width: 720px) {
     .projetos::before { left: 11px; }
@@ -431,23 +496,6 @@
   }
 
 
-  @media (max-width: 860px) {
-    .menu-btn { display: block; }
-    .menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      background: var(--verde-escuro);
-      padding: .6rem 4% 1.2rem;
-    }
-    .menu.aberto { display: flex; }
-    .materiais { grid-template-columns: repeat(2, 1fr); }
-    .grade-especiais { grid-template-columns: repeat(2, 1fr); }
-    .ponto { grid-template-columns: 1fr; }
-  }
   @media (max-width: 520px) {
     .dica { grid-template-columns: 1fr; }
     .grade-especiais { grid-template-columns: 1fr; }
@@ -515,13 +563,13 @@
     </div>
   </header>
 
-<div class="cabecalho">
+<section class="cabecalho">
   <div class="cabecalho-conteudo">
-    <h1>Projetos e Parcerias Realizadas</h1>
+    <h1>Projetos e <span>Parcerias</span> Realizadas</h1>
     <p>Ao longo dos últimos anos, a Cooperativa de Trabalho Eco Amparo consolidou parcerias estratégicas com o poder público e a iniciativa privada para fortalecer a inclusão social e ampliar a eficiência da coleta seletiva na região.</p>
     <div class="barra"></div>
   </div>
-</div>
+</section>
 
 <main class="projetos">
 

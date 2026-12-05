@@ -141,9 +141,9 @@
     background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
     color: var(--texto-claro);
     padding: 90px 24px 110px;
-    text-align: left;
     position: relative;
   }
+
   .hero::after {
     content: "";
     position: absolute;
@@ -156,23 +156,26 @@
   }
 
   .hero-interno {
-    max-width: 1240px;         /* mesma largura do .container, para alinhar com o logo */
+    max-width: 960px;
     width: min(1240px, 95%);
     margin: 0 auto;
   }
+
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.4rem);
-    line-height: 1.15;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.12;
     font-weight: 800;
-    margin-bottom: 20px;
+    max-width: 18ch;
+    letter-spacing: -.02em;
+    margin-bottom: 1.4rem;
   }
 
-  .hero h1 em { font-style: normal;
+  .hero h1 span {
     color: var(--verde-destaque);
   }
 
   .hero p {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     opacity: .95;
     max-width: 680px;
     margin: 0 0 32px;
@@ -613,6 +616,16 @@
     overflow-x: clip;
   }
 
+  /* ===== Animação de entrada (só na abertura) ===== */
+  @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero .hero-interno > * { animation: entrar .7s ease both; }
+  .hero .hero-interno > *:nth-child(2) { animation-delay: .12s; }
+  .hero .hero-interno > *:nth-child(3) { animation-delay: .24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
   /* ===== Responsividade e Menu Mobile ===== */
   @media (max-width: 860px) {
     .menu-btn { display: block; }
@@ -723,7 +736,7 @@
   <main>
     <section class="hero">
       <div class="hero-interno">
-        <h1>Educação Ambiental e Sustentabilidade: <em>o futuro começa agora</em></h1>
+        <h1> <span>Educação</span> Ambiental e Sustentabilidade: O <span>futuro</span> começa agora!</h1>
         <p>Cuidar do nosso planeta não é apenas uma tendência, mas uma necessidade urgente. Nesta página, você vai entender como pequenas escolhas no dia a dia fazem uma grande diferença para a preservação da natureza e para a qualidade de vida das próximas gerações.</p>
         <a class="botao" href="#o-que-e">Comece por aqui</a>
       </div>

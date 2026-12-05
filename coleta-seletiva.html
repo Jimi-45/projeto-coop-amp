@@ -108,6 +108,13 @@
     padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 9vw, 7rem);
     position: relative;
   }
+
+  .abertura-conteudo {
+    max-width: 960px;
+    width: min(1240px, 95%);
+    margin: 0 auto;
+  }
+
   .abertura::after {
     content: "";
     position: absolute;
@@ -116,16 +123,34 @@
     background: var(--fundo-claro);
     clip-path: ellipse(60% 100% at 50% 100%);
   }
+
   .abertura h1 {
-    font-size: clamp(2rem, 5.2vw, 3.6rem);
+    font-size: clamp(2rem, 5vw, 3.2rem);
     line-height: 1.12;
     font-weight: 800;
     max-width: 18ch;
     letter-spacing: -.02em;
     margin-bottom: 1.4rem;
   }
-  .abertura p { max-width: 60ch; font-size: 1.15rem; opacity: .95; }
-  .abertura .atalhos { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+
+  .abertura h1 span {
+    color: var(--verde-destaque);
+  }
+
+  .abertura p {
+    font-size: 1.08rem;
+    opacity: .95;
+    max-width: 680px;
+    margin: 0 0 32px;
+  }
+
+  .abertura .atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: 2rem;
+  }
+
   .btn {
     display: inline-block;
     padding: .8rem 1.5rem;
@@ -136,9 +161,18 @@
     color: var(--verde-escuro);
     transition: background .2s, transform .2s;
   }
-  .btn:hover { background: var(--verde-destaque-hover); transform: translateY(-2px); }
-  .btn.contorno { background: transparent; color: var(--texto-claro); border: 2px solid rgba(255,255,255,.55); }
-  .btn.contorno:hover { background: rgba(255,255,255,.12); }
+  .btn:hover {
+    background: var(--verde-destaque-hover);
+    transform: translateY(-2px);
+  }
+  .btn.contorno {
+    background: transparent;
+    color: var(--texto-claro);
+    border: 2px solid rgba(255,255,255,.55);
+  }
+  .btn.contorno:hover {
+    background: rgba(255,255,255,.12);
+  }
 
   /* ===== Seções ===== */
   section.bloco { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
@@ -520,9 +554,9 @@
 
   /* ===== Animação de entrada (só na abertura) ===== */
   @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .abertura .container > * { animation: entrar .7s ease both; }
-  .abertura .container > *:nth-child(2) { animation-delay: .12s; }
-  .abertura .container > *:nth-child(3) { animation-delay: .24s; }
+  .abertura .abertura-conteudo > * { animation: entrar .7s ease both; }
+  .abertura .abertura-conteudo > *:nth-child(2) { animation-delay: .12s; }
+  .abertura .abertura-conteudo > *:nth-child(3) { animation-delay: .24s; }
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -609,8 +643,8 @@
 
   <!-- ===== Abertura ===== -->
   <section class="abertura">
-    <div class="container">
-      <h1>Cooperativa EcoAmparo: Coleta Seletiva e Ponto Ecológico</h1>
+    <div class="abertura-conteudo">
+      <h1>Cooperativa EcoAmparo: Coleta <span>Seletiva</span> e Ponto <span>Ecológico</span></h1>
       <p>A sustentabilidade começa dentro das nossas casas e se fortalece quando toda a comunidade participa. A Cooperativa EcoAmparo atua na coleta, triagem e destinação correta de materiais recicláveis em nossa cidade, evitando que recursos valiosos acabem em aterros sanitários e gerando trabalho, renda e qualidade de vida para todos.</p>
       <div class="atalhos">
         <a class="btn" href="#reciclavel">Como separar</a>

@@ -104,18 +104,24 @@
     .abertura {
       background: var(--verde-escuro);
       color: var(--texto-claro);
-      padding: 56px 24px 80px;
+      padding: 72px 24px 96px;
     }
     .abertura-interno {
-      max-width: 1100px;
+      max-width: 960px;
       margin: 0 auto;
     }
-    .abertura h1 {
-      font-size: clamp(1.9rem, 4.6vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.15;
-      max-width: 18em;
+
+    .abertura-interno span {
+      color: var(--verde-destaque);
     }
+
+    .abertura h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      max-width: 18ch;
+    }
+
     .abertura .barra {
       width: 72px;
       height: 6px;
@@ -337,9 +343,9 @@
     /* ===== Animação de entrada (só na abertura) ===== */
 
     @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .abertura .container > * { animation: entrar .7s ease both; }
-    .abertura .container > *:nth-child(2) { animation-delay: .12s; }
-    .abertura .container > *:nth-child(3) { animation-delay: .24s; }
+    .abertura .abertura-interno > * { animation: entrar .7s ease both; }
+    .abertura .abertura-interno > *:nth-child(2) { animation-delay: .12s; }
+    .abertura .abertura-interno > *:nth-child(3) { animation-delay: .24s; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -435,7 +441,7 @@
 
   <section class="abertura" id="quem">
     <div class="abertura-interno">
-      <h1>O Compromisso da Cooperativa Eco Amparo com a Reciclagem e a Sustentabilidade</h1>
+      <h1>O <span>Compromisso</span> da Cooperativa Eco Amparo com a Reciclagem e a <span>Sustentabilidade</span></h1>
       <div class="barra"></div>
     </div>
   </section>

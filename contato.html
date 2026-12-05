@@ -105,7 +105,7 @@
     .hero {
       background-color: var(--verde-escuro);
       color: var(--texto-claro);
-      padding: 2.25rem 1.25rem 4.75rem;
+      padding: 72px 24px 96px;
     }
 
     .hero-content {
@@ -127,25 +127,27 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 6vw, 2.5rem);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
+      font-size:clamp(2rem, 5vw, 3.2rem);
+      font-weight:800;
+      line-height: 1.12;
+      max-width: 18ch;
+    }
+
+    .hero h1 span {
+      color: var(--verde-destaque);
     }
 
     .hero p {
-      font-size: 1.02rem;
-      color: rgba(244, 248, 241, 0.9);
-      max-width: 680px;
-      margin-bottom: 1.35rem;
+      margin-top: 20px;
+      max-width: 62ch;
+      font-size: 1.08rem;
+      opacity: .92;
     }
 
-    .barra-destaque {
-      width: 64px;
-      height: 5px;
-      background-color: var(--verde-destaque);
-      border-radius: 99px;
+    .hero .barra-destaque {
+      width: 72px; height: 6px; border-radius: 3px;
+      background: var(--verde-destaque);
+      margin-top: 28px;
     }
 
     /* ===== Conteúdo Principal ===== */
@@ -427,9 +429,9 @@
     /* ===== Animação de entrada (só na abertura) ===== */
 
     @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .abertura .container > * { animation: entrar .7s ease both; }
-    .abertura .container > *:nth-child(2) { animation-delay: .12s; }
-    .abertura .container > *:nth-child(3) { animation-delay: .24s; }
+    .hero .hero-content > * { animation: entrar .7s ease both; }
+    .hero .hero-content > *:nth-child(2) { animation-delay: .12s; }
+    .hero .hero-content > *:nth-child(3) { animation-delay: .24s; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -566,7 +568,7 @@
   <section class="hero">
     <div class="hero-content">
       <span class="tag-categoria">Fale Conosco</span>
-      <h1>Entre em Contato</h1>
+      <h1>Entre em <span>Contato</span></h1>
       <p>
         Tire suas dúvidas sobre coleta seletiva, pontos de entrega voluntária, parcerias ou agendamento de retirada de materiais recicláveis.
       </p>

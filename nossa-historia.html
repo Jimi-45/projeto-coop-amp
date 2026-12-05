@@ -104,21 +104,28 @@
     .abertura {
       background: var(--verde-escuro);
       color: var(--texto-claro);
-      padding: 56px 24px 72px;
+      padding: 72px 24px 96px;
     }
     .abertura-interno {
-      max-width: 1100px;
+      max-width: 960px;
       margin: 0 auto;
     }
+
     .abertura h1 {
       font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 800;
       line-height: 1.15;
     }
+
+    .abertura h1 span {
+    color: var(--verde-destaque);
+    }
+
     .abertura p {
-      margin-top: 12px;
-      max-width: 52ch;
-      opacity: .9;
+      margin-top: 20px;
+      max-width: 62ch;
+      font-size: 1.08rem;
+      opacity: .92;
     }
     .abertura .barra {
       width: 72px;
@@ -483,9 +490,9 @@
     /* ===== Animação de entrada (só na abertura) ===== */
 
     @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .abertura .container > * { animation: entrar .7s ease both; }
-    .abertura .container > *:nth-child(2) { animation-delay: .12s; }
-    .abertura .container > *:nth-child(3) { animation-delay: .24s; }
+    .abertura .abertura-interno > * { animation: entrar .7s ease both; }
+    .abertura .abertura-interno > *:nth-child(2) { animation-delay: .12s; }
+    .abertura .abertura-interno > *:nth-child(3) { animation-delay: .24s; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -584,8 +591,8 @@
 
   <section class="abertura" id="historia">
     <div class="abertura-interno">
-      <h1>Nossa História</h1>
-      <p>Da triagem sob uma lona improvisada à sede atual: o caminho da Cooperativa Eco Amparo desde 2017.</p>
+      <h1>Nossa <span>História</span></h1>
+      <p>Da triagem sob uma lona improvisada à sede atual: O caminho da Cooperativa Eco Amparo desde 2017.</p>
       <div class="barra"></div>
     </div>
   </section>

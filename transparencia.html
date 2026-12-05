@@ -100,21 +100,32 @@
   /* Banner da página */
   .hero {background:linear-gradient(135deg,var(--verde-escuro),var(--verde-medio));   
     color:var(--texto-claro);
-    padding:72px 24px 80px;
-    text-align:left
+    padding: 72px 24px 96px;
+  }
+
+  .hero-conteudo {
+    max-width: 960px;
+    margin: 0 auto;
   }
 
   .hero h1 {
-    font-size:clamp(2rem,5vw,3.2rem);
+    font-size:clamp(2rem, 5vw, 3.2rem);
     font-weight:800;
-    margin-bottom:14px
+    line-height: 1.12;
+    max-width: 18ch;
   }
 
   .hero p {
-    max-width:680px;
-    margin:0 auto;
-    font-size:1.1rem;
-    opacity:.92
+    margin-top: 20px;
+    max-width: 62ch;
+    font-size: 1.08rem;
+    opacity: .92;
+  }
+
+  .hero .barra-destaque {
+    width: 72px; height: 6px; border-radius: 3px;
+    background: var(--verde-destaque);
+    margin-top: 28px;
   }
 
   .caixa {
@@ -122,6 +133,7 @@
     margin:0 auto;
     padding:0 24px
   }
+
   section {
     padding:64px 0
   }
@@ -140,33 +152,135 @@
   }
 
   /* Cards de categorias */
-  .cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-  .card {background:#fff;border-radius:16px;padding:28px;box-shadow:0 6px 20px rgba(12,74,46,.10);border-top:5px solid var(--verde-destaque);transition:transform .25s,box-shadow .25s}
-  .card:hover {transform:translateY(-6px);box-shadow:0 12px 28px rgba(12,74,46,.18)}
-  .card .icone {font-size:2rem;margin-bottom:10px}
-  .card h3 {color:var(--verde-escuro);font-size:1.15rem;margin-bottom:6px}
-  .card p {font-size:.95rem;color:#475569}
+  .cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px
+  }
+  .card {
+    background:#fff;border-radius:16px;
+    padding:28px;
+    box-shadow:0 6px 20px rgba(12,74,46,.10);
+    border-top:5px solid var(--verde-destaque);
+    transition:transform .25s,box-shadow .25s
+  }
+  .card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 12px 28px rgba(12,74,46,.18)
+  }
+  .card .icone {
+    font-size:2rem;
+    margin-bottom:10px
+  }
+  .card h3 {
+    color:var(--verde-escuro);
+    font-size:1.15rem;
+    margin-bottom:6px
+  }
+  .card p {
+    font-size:.95rem;
+    color:#475569
+  }
 
   /* Documentos */
-  .docs {background:#fff}
-  .abas {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-  .aba {border:2px solid var(--verde-medio);background:transparent;color:var(--verde-medio);font:inherit;font-weight:700;padding:8px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
-  .aba:hover {background:#e6f4dc}
-  .aba[aria-selected="true"]{background:var(--verde-escuro);border-color:var(--verde-escuro);color:var(--verde-destaque)}
-  .painel{display:none}
-  .painel.ativo{display:block;animation:entra .35s ease}
-  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .lista{list-style:none;display:grid;gap:12px}
-  .item{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--fundo-claro);border-left:5px solid var(--verde-medio);border-radius:12px;padding:16px 20px}
-  .item strong{display:block;color:var(--verde-escuro)}
-  .item small{color:#64748b}
-  .btn{background:var(--verde-destaque);color:var(--verde-escuro);font-weight:800;text-decoration:none;padding:9px 20px;border-radius:999px;font-size:.9rem;transition:background .2s,transform .2s;white-space:nowrap}
-  .btn:hover{background:var(--verde-destaque-hover);transform:scale(1.04)}
+  .docs {
+    background:#fff
+  }
+  .abas {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:28px
+  }
+  .aba {
+    border:2px solid var(--verde-medio);
+    background:transparent;
+    color:var(--verde-medio);
+    font:inherit;
+    font-weight:700;
+    padding:8px 20px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .2s,color .2s
+  }
+  .aba:hover {
+    background:#e6f4dc
+  }
+  .aba[aria-selected="true"]{
+    background:var(--verde-escuro);
+    border-color:var(--verde-escuro);
+    color:var(--verde-destaque)
+  }
+  .painel{
+    display:none
+  }
+  .painel.ativo{
+    display:block;
+    animation:entra .35s ease
+  }
+  @keyframes entra{
+    from {
+      opacity:0;
+      transform:translateY(8px)
+    }
+    to {
+      opacity:1;
+      transform:none
+    }
+  }
+  .lista{
+    list-style:none;
+    display:grid;
+    gap:12px
+  }
+  .item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    background:var(--fundo-claro);
+    border-left:5px solid var(--verde-medio);
+    border-radius:12px;
+    padding:16px 20px
+  }
+  .item strong{
+    display:block;
+    color:var(--verde-escuro)
+  }
+  .item small{
+    color:#64748b
+  }
+  .btn{
+    background:var(--verde-destaque);
+    color:var(--verde-escuro);
+    font-weight:800;
+    text-decoration:none;
+    padding:9px 20px;
+    border-radius:999px;
+    font-size:.9rem;
+    transition:background .2s,transform .2s;
+    white-space:nowrap
+  }
+  .btn:hover{
+    background:var(--verde-destaque-hover);
+    transform:scale(1.04)
+  }
 
   /* Contato */
-  .contato{background:var(--verde-escuro);color:var(--texto-claro);text-align:center}
-  .contato h2{color:var(--verde-destaque)}
-  .contato p{max-width:560px;margin:0 auto 24px;opacity:.92}
+  .contato{
+    background:var(--verde-escuro);
+    color:var(--texto-claro);
+    text-align:center
+  }
+  .contato h2{
+    color:var(--verde-destaque)
+  }
+  .contato p{
+    max-width:560px;
+    margin:0 auto 24px;
+    opacity:.92
+  }
 
   /* ===== Botão Voltar ao Topo ===== */
   .btn-topo {
@@ -317,9 +431,9 @@
   /* ===== Animação de entrada (só na abertura) ===== */
 
   @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .abertura .container > * { animation: entrar .7s ease both; }
-  .abertura .container > *:nth-child(2) { animation-delay: .12s; }
-  .abertura .container > *:nth-child(3) { animation-delay: .24s; }
+  .hero .hero-conteudo > * { animation: entrar .7s ease both; }
+  .hero .hero-conteudo > *:nth-child(2) { animation-delay: .12s; }
+  .hero .hero-conteudo > *:nth-child(3) { animation-delay: .24s; }
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -412,11 +526,13 @@
       </ul>
     </div>
   </header>
-
-<div class="hero">
-  <h1>Transparência</h1>
-  <p>Aqui você acompanha como a EcoAmparo trabalha: documentos, contratos e prestações de contas abertos para consulta.</p>
-</div>
+<section class="hero">
+  <div class="hero-conteudo">
+    <h1>Transparência</h1>
+    <p>Aqui você acompanha como a EcoAmparo trabalha: documentos, contratos e prestações de contas abertos para consulta.</p>
+    <div class="barra-destaque"></div>
+  </div>
+</section>
 
 <section>
   <div class="caixa">
