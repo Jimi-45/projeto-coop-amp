@@ -130,6 +130,24 @@ header {
     color: var(--verde-medio);
 }
 
+.nav-link-a {
+    display: inline-block;
+    background-color: #98e222; /* Verde claro da segunda imagem */
+    color: #0b2e13;            /* Texto escuro para contraste */
+    padding: 0.65rem 1.4rem;
+    border-radius: 50px;       /* Deixa as bordas totalmente arredondadas */
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease; /* Suaviza a mudança de cor e o salto */
+}
+
+.nav-link-a:hover {
+    background-color: #7cc416; /* Verde mais escuro da terceira imagem */
+    transform: translateY(-3px); /* Faz o botão saltar para cima */
+    box-shadow: 0 4px 12px rgba(124, 196, 22, 0.35); /* Sombra suave ao saltar */
+}
+
+
 /* Submenu (Dropdown) */
 .dropdown-menu {
     position: absolute;
@@ -1217,6 +1235,7 @@ header {
     .nav-links.active {
         display: flex;
     }
+
 
     .nav-item {
         width: 100%;

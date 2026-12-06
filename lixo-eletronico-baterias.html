@@ -764,11 +764,23 @@
     const menuLista = document.getElementById('menuLista');
     const btnTopo = document.getElementById('btnTopo');
 
-    // Abre e fecha o menu no celular
-    btnMenu.addEventListener('click', () => {
-      const estaAberto = menuLista.classList.toggle('aberto');
-      btnMenu.setAttribute('aria-expanded', estaAberto);
-      btnMenu.textContent = estaAberto ? 'Fechar' : 'Menu';
+    // Menu no celular
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+
+    menuBtn.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      menuBtn.setAttribute('aria-expanded', aberto);
+      menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
+    });
+
+    // Fecha o menu ao clicar em uma seção
+    document.querySelectorAll('#menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('aberto');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menu';
+      });
     });
 
     // Fecha o menu ao clicar em um link

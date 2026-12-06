@@ -494,7 +494,7 @@
       }
     }
 
-    /* Rodapé em 2 colunas (marca ocupa a linha toda) */
+    /* Rodapé em 2 colunas */
     @media (max-width: 860px) {
       .rodape__container { grid-template-columns: 1fr 1fr; }
       .rodape__marca { grid-column: 1 / -1; }
@@ -749,9 +749,20 @@
     // Menu no celular
     const menuBtn = document.getElementById('menuBtn');
     const menu = document.getElementById('menu');
+
     menuBtn.addEventListener('click', () => {
       const aberto = menu.classList.toggle('aberto');
       menuBtn.setAttribute('aria-expanded', aberto);
+      menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
+    });
+
+    // Fecha o menu ao clicar em uma seção
+    document.querySelectorAll('#menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('aberto');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menu';
+      });
     });
 
     // Validação e feedback visual do formulário

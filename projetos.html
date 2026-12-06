@@ -680,7 +680,7 @@
       <li><a href="quem-somos.html">Quem somos</a></li>
       <li><a href="nossa-historia.html">Nossa história</a></li>
       <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
-      <li><a href="#">Educação Ambiental</a></li>
+      <li><a href="educacao-ambiental.html">Educação Ambiental</a></li>
       <li><a href="projetos.html">Projetos</a></li>
       <li><a href="transparencia.html">Transparência</a></li>
       </ul>
@@ -704,12 +704,25 @@
 </footer>
 
 <script>
-  const btn = document.getElementById('menuBtn');
+  // Menu no celular
+  const menuBtn = document.getElementById('menuBtn');
   const menu = document.getElementById('menu');
-  btn.addEventListener('click', () => {
+
+  menuBtn.addEventListener('click', () => {
     const aberto = menu.classList.toggle('aberto');
-    btn.setAttribute('aria-expanded', aberto);
+    menuBtn.setAttribute('aria-expanded', aberto);
+    menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
   });
+
+  // Fecha o menu ao clicar em uma seção
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('aberto');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    });
+  });
+  
   document.getElementById('ano').textContent = new Date().getFullYear();
 
   // Gravuras: se a imagem carregar, esconde o espaço reservado; se não, mantém o aviso

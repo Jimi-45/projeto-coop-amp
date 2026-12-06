@@ -878,9 +878,20 @@
   // Menu no celular
   const menuBtn = document.getElementById('menuBtn');
   const menu = document.getElementById('menu');
+
   menuBtn.addEventListener('click', () => {
     const aberto = menu.classList.toggle('aberto');
     menuBtn.setAttribute('aria-expanded', aberto);
+    menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
+  });
+
+  // Fecha o menu ao clicar em uma seção
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('aberto');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    });
   });
 
   // Gravuras: se a imagem carregar, esconde o espaço reservado; se não, mantém o aviso
