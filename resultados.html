@@ -14,15 +14,25 @@
     --verde-medio: #156e45;
     --verde-destaque: #9ce62a;
     --verde-destaque-hover: #86cc1e;
-    --texto-claro: #f4faf6;
+    --texto-claro: #f4f8f1;
     --texto-escuro: #1e293b;
-    --fundo-pagina: #f3f7f4;
-    --borda: #d6e4db;
     --fundo-menu: #0c4a2e;
+    --fundo-claro: #f6f3ea;
+    --laranja: #e8710a;
+    --laranja-claro: #fff1e0;
+    --raio: 14px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--texto-escuro);
@@ -30,22 +40,35 @@
     line-height: 1.7;
     font-size: 1.05rem;
   }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--verde-destaque); outline-offset: 3px; }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--verde-destaque);
+    outline-offset: 3px;
+  }
 
-  .container { width: min(1240px, 95%); margin-inline: auto; }
-  .texto { max-width: 68ch; }
+  .container-header {
+    width: min(1240px, 95%);
+    margin-inline: auto;
+  }
+  .texto {
+    max-width: 68ch;
+  }
 
-    /* ===== Cabeçalho / menu ===== */
-  .cabecalho {
+  /* ===== Cabeçalho / menu ===== */
+  .topo {
     background: var(--fundo-menu);
     color: var(--texto-claro);
     position: sticky;
     top: 0;
     z-index: 50;
   }
-  .cabecalho .nav-container {
+  .topo .container-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -53,7 +76,11 @@
     min-height: 72px;
   }
 
-  .logo { align-items: center; gap: .6rem; text-decoration: none; }
+  .logo {
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
   .logo {
     background: #fff;
     padding: 8px 12px;
@@ -68,13 +95,94 @@
     display: block;
   }
 
-  .topo { background: var(--verde-escuro); color: var(--texto-claro); padding: 72px 24px 96px; }
-  .topo-conteudo { max-width: 960px; margin: 0 auto; }
-  .topo h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.12; }
-  .topo p { margin-top: 20px; max-width: 64ch; font-size: 1.08rem; opacity: .92; }
-  .topo .barra { width: 72px; height: 6px; border-radius: 3px; background: var(--verde-destaque); margin-top: 28px; }
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  .menu a {
+    display: block;
+    white-space: nowrap; /* Impede que o texto quebre em duas linhas */
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.97rem;
+    transition:
+      background 0.2s,
+      color 0.2s;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
 
-  main { max-width: 960px; margin: -48px auto 0; padding: 0 24px 80px; display: grid; gap: 32px; }
+  .menu a:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .menu a[aria-current="page"] {
+    background: var(--verde-destaque);
+    color: var(--verde-escuro);
+  }
+  .menu-logo {
+    display: none;
+    background: none;
+    border: 2px solid var(--texto-claro);
+    color: var(--texto-claro);
+    border-radius: 10px;
+    padding: 0.4rem 0.7rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(
+      135deg,
+      var(--verde-escuro),
+      var(--verde-medio)
+    );
+    color: var(--texto-claro);
+    padding: 72px 24px 96px;
+  }
+
+  .hero-content {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    font-weight:800;
+    line-height: 1.12;
+    max-width: 18ch;
+  }
+
+  .hero h1 span {
+    color: var(--verde-destaque);
+  }
+
+  .hero p {
+    margin-top: 20px;
+    max-width: 62ch;
+    font-size: 1.08rem;
+    opacity: .92;
+  }
+
+  .topo .barra {
+    width: 72px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--verde-destaque);
+    margin-top: 28px;
+  }
+
+  main {
+    max-width: 960px;
+    margin: -48px auto 0;
+    padding: 0 24px 80px;
+    display: grid;
+    gap: 32px; }
 
   .bloco {
     background: #fff;
@@ -179,6 +287,18 @@
     background-color: var(--verde-destaque-hover);
     transform: translateY(-2px);
   }
+
+  /* ===== Animação de entrada (só na abertura) ===== */
+
+  @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero .hero-content > * { animation: entrar .7s ease both; }
+  .hero .hero-content > *:nth-child(2) { animation-delay: .12s; }
+  .hero .hero-content > *:nth-child(3) { animation-delay: .24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
 
   /* ===== FOOTER ===== */
   .rodape {
@@ -343,25 +463,36 @@
 <body>
 
 <!-- Cabeçalho -->
-  <header class="cabecalho">
-    <div class="nav-container">
-      <a class="logo" href="index.html" aria-label="EcoAmparo – página inicial">
-        <img src="img/logo-ecoamparo.png" alt="Logo Cooperativa EcoAmparo" onerror="this.style.display='none'">
+  <header class="topo">
+    <div class="container-header">
+      <a
+        class="logo"
+        href="index.html"
+        aria-label="EcoAmparo – página inicial"
+      >
+        <img
+          src="img/logo-ecoamparo.png"
+          alt="Logo Cooperativa EcoAmparo"
+          onerror="this.style.display = 'none'"
+        />
       </a>
-      <button class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="menuLista">
+      <button
+        class="menu-logo"
+        id="menuBtn"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
         Menu
       </button>
-
-      <nav>
-        <ul id="menuLista">
-          <li><a href="index.html">Voltar</a></li>
-        </ul>
-      </nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Voltar</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
     </div>
   </header>
 
-<section class="topo">
-  <div class="topo-conteudo">
+<section class="hero">
+  <div class="hero-content">
     <h1>Resultados Obtidos</h1>
     <p>Os gráficos a seguir demonstram a evolução operacional da Cooperativa Eco Amparo: a Figura 6 detalha a participação mensal de cada material reciclável triado em 2024 — principal fonte de receita dos cooperados —, enquanto a Figura 7 apresenta o histórico anual desde a implantação do projeto.</p>
     <div class="barra"></div>
