@@ -31,17 +31,13 @@
         margin: 0;
         padding: 0;
       }
+
       html {
         scroll-behavior: smooth;
       }
+
       body {
-        font-family:
-          "Plus Jakarta Sans",
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         color: var(--texto-escuro);
         background: var(--fundo-claro);
         line-height: 1.7;
@@ -150,24 +146,32 @@
           var(--verde-medio)
         );
         color: var(--texto-claro);
-        padding: 90px 24px 80px;
-        text-align: center;
+        padding: 72px 24px 96px;
       }
+
       .hero-in {
-        max-width: 820px;
+        max-width: 960px;
         margin: 0 auto;
       }
+
       .hero h1 {
-        font-size: clamp(2rem, 5vw, 3.2rem);
-        line-height: 1.15;
-        font-weight: 800;
-        margin-bottom: 22px;
+        font-size:clamp(2rem, 5vw, 3.2rem);
+        font-weight:800;
+        line-height: 1.12;
+        max-width: 18ch;
       }
+
+      .hero h1 span {
+        color: var(--verde-destaque);
+      }
+
       .hero p {
-        font-size: 1.1rem;
-        opacity: 0.95;
-        margin-bottom: 14px;
+        margin-top: 20px;
+        max-width: 62ch;
+        font-size: 1.08rem;
+        opacity: .92;
       }
+
       .btn {
         display: inline-block;
         background: var(--verde-destaque);
@@ -503,12 +507,24 @@
         transform: translateY(-2px);
       }
 
+      /* ===== Animação de entrada (só na abertura) ===== */
+
+      @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+      .hero .hero-in > * { animation: entrar .7s ease both; }
+      .hero .hero-in > *:nth-child(2) { animation-delay: .12s; }
+      .hero .hero-in > *:nth-child(3) { animation-delay: .24s; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      }
+
+
       /* ===== FOOTER ===== */
       .rodape {
-        background: var(--verde-escuro);
-        color: var(--texto-claro);
-        padding: 70px 20px 0;
-        border-top: 5px solid var(--verde-destaque);
+          background: var(--verde-escuro);
+          color: var(--texto-claro);
+          padding: 70px 20px 0;
+          border-top: 5px solid var(--verde-destaque);
       }
 
       .rodape__container {
@@ -633,15 +649,6 @@
         color: rgba(241, 245, 249, 0.7);
       }
 
-      .rodape {
-        background: var(--verde-escuro);
-        color: var(--texto-claro);
-        text-align: center;
-        padding: 34px 24px;
-        font-size: 0.92rem;
-        border-top: 4px solid var(--verde-destaque);
-      }
-
       /* Responsividade */
 
       @media (max-width: 700px) {
@@ -742,8 +749,8 @@
           Menu
         </button>
         <ul class="menu" id="menu">
-          <li><a href="contato.html">Contato</a></li>
           <li><a href="index.html">Voltar</a></li>
+          <li><a href="contato.html">Contato</a></li>
         </ul>
       </div>
     </header>
@@ -751,7 +758,7 @@
     <!-- Abertura -->
     <section class="hero">
       <div class="hero-in">
-        <h1>Junte-se a Nós: Vamos Transformar o Futuro Juntos</h1>
+        <h1><span>Junte-se</span> a Nós: Vamos <span>Transformar</span> o Futuro Juntos</h1>
         <p>
           A preservação do meio ambiente e a educação ambiental são
           responsabilidades compartilhadas. Acreditamos que o verdadeiro impacto
@@ -1117,7 +1124,7 @@
             <li><a href="quem-somos.html">Quem somos</a></li>
             <li><a href="nossa-historia.html">Nossa história</a></li>
             <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
-            <li><a href="#">Educação Ambiental</a></li>
+            <li><a href="educacao-ambiental">Educação Ambiental</a></li>
             <li><a href="projetos.html">Projetos</a></li>
             <li><a href="transparencia.html">Transparência</a></li>
           </ul>
