@@ -100,29 +100,35 @@
     align-items: center;
     gap: 0.25rem;
     list-style: none;
+    margin: 0;
+    padding: 0;
   }
+
   .menu a {
     display: block;
-    white-space: nowrap; /* Impede que o texto quebre em duas linhas */
-    padding: 0.55rem 0.95rem;
+    white-space: nowrap;
+    padding: 0.5rem 0.75rem;
     border-radius: 999px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.97rem;
-    transition:
-      background 0.2s,
-      color 0.2s;
-    padding: 0.5rem 0.75rem;
     font-size: 0.9rem;
+    color: var(--texto-claro); /* <-- Adicione esta linha */
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
 
-  .menu a:hover {
+  .menu a:hover,
+  .menu a:focus-visible {
     background: rgba(255, 255, 255, 0.12);
+    color: var(--texto-claro);
   }
+
   .menu a[aria-current="page"] {
     background: var(--verde-destaque);
     color: var(--verde-escuro);
   }
+
   .menu-logo {
     display: none;
     background: none;
@@ -420,7 +426,6 @@
   /* Responsividade */
   @media (max-width: 720px) {
     .bloco { padding: 26px 20px; }
-    .topo { padding: 56px 20px 84px; }
     main { padding: 0 16px 60px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -493,7 +498,7 @@
 
 <section class="hero">
   <div class="hero-content">
-    <h1>Resultados Obtidos</h1>
+    <h1><span>Resultados</span> Obtidos</h1>
     <p>Os gráficos a seguir demonstram a evolução operacional da Cooperativa Eco Amparo: a Figura 6 detalha a participação mensal de cada material reciclável triado em 2024 — principal fonte de receita dos cooperados —, enquanto a Figura 7 apresenta o histórico anual desde a implantação do projeto.</p>
     <div class="barra"></div>
   </div>
