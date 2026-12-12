@@ -124,6 +124,7 @@ header {
     gap: 4px;
     padding: 0.5rem 0;
     transition: color 0.2s ease;
+    white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -139,6 +140,7 @@ header {
     text-decoration: none;
     font-weight: 500;
     transition: all 0.25s ease; /* Suaviza a mudança de cor e o salto */
+    white-space: nowrap;
 }
 
 .nav-link-a:hover {
@@ -1209,11 +1211,10 @@ header {
     color: rgba(241, 245, 249, 0.7);
 }
 
-
 /* =========================================
    RESPONSIVIDADE
    ========================================= */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
     .mobile-toggle {
         display: block;
     }
@@ -1235,7 +1236,6 @@ header {
     .nav-links.active {
         display: flex;
     }
-
 
     .nav-item {
         width: 100%;

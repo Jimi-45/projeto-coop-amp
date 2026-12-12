@@ -9,705 +9,821 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <style>
-  :root {
-    --verde-escuro: #0c4a2e;
-    --verde-medio: #156e45;
-    --verde-destaque: #9ce62a;
-    --verde-destaque-hover: #86cc1e;
-    --texto-claro: #ffffff;
-    --texto-escuro: #1e293b;
-    --fundo-menu: #0c4a2e;
-    --bege: #f6f3ea;
-    --raio: 16px;
-    --fundo-claro: #f6f3ea
-  }
+/* 1. Variáveis */
+:root{
+  --verde-escuro:#0c4a2e;
+  --verde-medio:#156e45;
+  --verde-destaque:#9ce62a;
+  --verde-destaque-hover:#86cc1e;
+  --texto-claro: #ffffff;
+  --laranja:#b4530a;
+  --laranja-claro:#fdf0dc;
+  --texto-escuro:#1e293b;
+  --fundo-menu: #0c4a2e;
+  --bege:#f6f3ea;
+  --fundo-claro: #f6f3ea;
+  --raio:16px;
+  --sombra:0 8px 24px rgba(12,74,46,.1);
+  --espaco:clamp(48px,7vw,80px);
+  --gap:clamp(16px,2.5vw,24px)
+}
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  html {
-    scroll-behavior: smooth;
-  }
-  body {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,sans-serif;
-    color: var(--texto-escuro);
-    background: var(--fundo-claro);
-    line-height: 1.7;
-    font-size: 1.05rem;
-  }
-  img {
-    max-width: 100%;
-    display: block;
-  }
+/* 2. Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,sans-serif;
+  color: var(--texto-escuro);
+  background: var(--fundo-claro);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
 
-  a {color: inherit;
-  }
-  :focus-visible {
-    outline: 3px solid var(--verde-destaque);
-    outline-offset: 3px;
-  }
+a {color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--verde-destaque);
+  outline-offset: 3px;
+}
 
-  .container {width: min(1240px, 95%);
-    margin-inline: auto;
-  }
+.container {width: min(1240px, 95%);
+  margin-inline: auto;
+}
 
-  .texto {max-width: 68ch;
-  }
-  
-  /* ===== Cabeçalho / menu ===== */
+.texto {max-width: 68ch;
+}
 
-  .topo {
-    background: var(--fundo-menu);
+/* 3. Cabeçalho */
+.topo {
+  background: var(--fundo-menu);
+  color: var(--texto-claro);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topo .caixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 72px;
+
+  width: min(1240px, 95%);   /* limita a largura */
+  margin-inline: auto;       /* centraliza */
+}
+
+.logo {
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+}
+
+.logo {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.logo img {
+  height: 65px;
+  display: block;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  list-style: none;
+}         
+.menu a {
+  display: block;
+  white-space: nowrap; /* Impede que o texto quebre em duas linhas */
+  padding: .55rem .95rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .97rem;
+  transition: background .2s, color .2s;
+  padding: .5rem .75rem;
+  font-size: .9rem;
+}
+
+.menu a:hover {
+  background: rgba(255,255,255,.12);
+}
+
+.menu a[aria-current="page"] {
+  background: var(--verde-destaque);
+  color: var(--verde-escuro);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 2px solid var(--texto-claro);
+  color: var(--texto-claro);
+  border-radius: 10px;
+  padding: .4rem .7rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 4. Cabeçalho */
+.hero {
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+  color: var(--texto-claro);
+  padding: 90px 24px 110px;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 48px;
+  background: var(--bege);
+  clip-path: ellipse(60% 100% at 50% 100%);
+}
+
+.hero-interno {
+  max-width: 960px;
+  width: min(1240px, 95%);
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.12;
+  font-weight: 800;
+  max-width: 18ch;
+  letter-spacing: -.02em;
+  margin-bottom: 1.4rem;
+}
+
+.hero h1 span {
+  color: var(--verde-destaque);
+}
+
+.hero p {
+  font-size: 1.08rem;
+  opacity: .95;
+  max-width: 680px;
+  margin: 0 0 32px;
+}
+
+.botao {
+  display: inline-block;
+  background: var(--verde-destaque);
+  color: var(--verde-escuro);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 999px;
+  transition: background .2s, transform .2s;
+}
+
+.botao:hover {
+  background: var(--verde-destaque-hover);
+  transform: translateY(-2px);
+}
+
+/* 5. Padrões de seção */
+.secao{
+  padding:var(--espaco) 0
+}
+.branca{
+  background:#fff
+}
+.escura{
+  background:var(--verde-escuro);
+  color:#fff
+}
+.titulo{
+  font-size:clamp(1.55rem,3.5vw,2.3rem);
+  color:var(--verde-escuro);
+  margin-bottom:24px
+}
+.titulo::after{
+  content:"";
+  display:block;
+  width:64px;
+  height:5px;
+  border-radius:3px;
+  background:var(--verde-destaque);
+  margin-top:14px
+}
+.escura .titulo{
+  color:#fff
+}
+.dividida{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(28px,5vw,56px);
+  align-items:center;
+  margin-bottom: 50px;
+}
+.destaque-conceito{
+  background:#fff;
+  border-left:6px solid var(--verde-destaque);
+  border-radius:0 var(--raio) var(--raio) 0;
+  padding:20px 24px;
+  margin-bottom:20px;
+  font-weight:600;
+  color:var(--verde-escuro);
+  box-shadow:var(--sombra)
+}
+figure img{
+  width:100%;
+  border-radius:var(--raio);
+  box-shadow:var(--sombra)
+}
+figcaption{
+  margin-top:10px;
+  font-size:.88rem;
+  text-align:center;
+  color:#475569
+}
+.moldura{
+  aspect-ratio:4/3;
+  display:grid
+}
+.moldura img{
+  height:100%;
+  object-fit:cover
+}
+/* Empilhamento das duas figuras na coluna */
+.figuras-duplas {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Mantém a proporção equilibrada para 2 imagens não ficarem altas demais */
+.figuras-duplas .moldura {
+  aspect-ratio: 16 / 9;
+}
+
+/* Efeito sutil ao passar o mouse na imagem clicável */
+.figura-clicavel img {
+  cursor: zoom-in;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.figura-clicavel img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(12, 74, 46, 0.16);
+}
+
+/* =========================================
+   LIGHTBOX (IMAGEM AMPLIADA + BOTÃO X)
+   ========================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 15, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-conteudo {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+.lightbox-conteudo img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--raio);
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+#lightboxLegenda {
+  color: #f1f5f9;
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+/* Botão X circular (branco normal, verde-limão no hover) */
+.lightbox-fechar {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.lightbox-fechar:hover {
+  background: var(--destaque, #a3e635); /* Usa sua variável --destaque ou verde-limão */
+  color: #052e16;
+  transform: scale(1.08);
+}
+
+
+/* 6. Grades: ajustam as colunas sozinhas */
+.pilares-grid {
+  margin-bottom: 50px;
+}
+.pilares-grid,.cards,.lixeiras,.duas-col,.rej-grid{
+  display:grid;
+  gap:var(--gap);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))
+}
+.duas-col,.rej-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))
+}
+
+.pilar-card,.card,.lixeira,.item,.tempo{
+  background:#fff;
+  border-radius:var(--raio);
+  box-shadow:var(--sombra);
+  color:var(--texto-escuro);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.pilar-card,.card{
+  padding:28px 24px;
+  border-top:5px solid var(--verde-medio)
+}
+
+.pilar-card:hover,.lixeira:hover,.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(12, 74, 46, 0.14);
+}
+
+.pilar-card:nth-child(2){
+  border-top-color:var(--laranja)
+}
+.pilar-card:nth-child(3),.card{
+  border-top-color:var(--verde-destaque)
+}
+.pilar-icone,.card .icone{
+  font-size:2rem;
+  margin-bottom:12px
+}
+
+/* 8. Materiais */
+.intro{
+  max-width:68ch
+}
+.bloco{
+  margin-top:clamp(40px,6vw,64px)
+}
+.sub{
+  max-width:64ch;
+  margin-bottom:20px
+}
+.tempo{
+  padding:4px clamp(16px,3vw,24px)
+}
+.tempo-item{
+  padding:20px 0
+}
+.tempo-item+.tempo-item{
+  border-top:1px solid #dde7dd
+}
+.tempo-topo{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 12px;font-weight:800
+}
+.tempo-valor{
+  color:var(--laranja)
+}
+.barra{
+  height:12px;
+  background:var(--laranja-claro);
+  border-radius:99px;
+  margin:10px 0;
+  overflow:hidden
+}
+.barra i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--verde-medio),var(--verde-destaque));
+  transition:width 1.2s
+}
+.tempo-item small,.escala,.nota{
+  display:block;
+  font-size:.85rem;
+  color:#475569;
+  margin-top:8px
+}
+.caixa-info{
+  background:var(--verde-escuro);
+  color:#fff;
+  border-radius:var(--raio);
+  padding:26px
+}
+.caixa-info h4{
+  color:var(--verde-destaque);
+  font-size:1.1rem;
+  margin-bottom:8px
+}
+.lixeira{
+  overflow:hidden
+}
+.lixeira-cor{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:14px 18px;
+  color:#fff;
+  font-weight:800
+}
+.lixeira p{
+  padding:16px 18px 20px
+}
+.c-azul{
+  background:#1d5fd1
+}
+.c-vermelho{
+  background:#c62828
+}
+.c-verde{
+  background:#1f7a3d
+}
+.c-amarelo{
+  background:#f5c400;
+  color:var(--texto-escuro)
+}
+.c-marrom{
+  background:#7a4b2a
+}
+.c-cinza{
+  background:#5b6270
+}
+.rejeitos{
+  background:var(--verde-medio);
+  color:#fff;
+  border-radius:var(--raio);
+  padding:clamp(20px,4vw,36px)
+}
+.rejeitos h3{
+  color:#fff
+}
+.rejeitos>p{
+  max-width:70ch;
+  margin-bottom:22px
+}
+.rej-item{
+  background:rgba(255,255,255,.1);
+  border-left:4px solid var(--verde-destaque);
+  border-radius:10px;
+  padding:16px 18px
+}
+.rej-item strong{
+  display:block;
+  color:var(--verde-destaque)
+}
+.dica{
+  margin-top:var(--gap);
+  background:var(--laranja-claro);
+  border:2px solid var(--laranja);
+  border-radius:var(--raio);
+  padding:22px
+}
+.cards{
+  margin:36px 0 24px
+}
+.fecho{
+  font-weight:700;
+  color:var(--verde-medio)
+}
+
+/* 9. 5 Rs, atitudes e chamada final */
+.rs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:28px
+}
+.r{
+  flex:1 1 180px;
+  text-align:center;
+  padding:22px 16px;
+  border:1px solid rgba(156,230,42,.35);
+  border-radius:var(--raio);
+  background:rgba(255,255,255,.08);
+  transition: background .25s, transform .25s;
+}
+
+.r:hover {
+  background: rgba(156,230,42,.16);
+  transform: translateY(-4px);
+}
+
+.r h3{
+  color:#fff
+}
+.letra{
+  font-size:2.6rem;
+  font-weight:800;
+  line-height:1;
+  color:var(--verde-destaque);
+  margin-bottom:8px
+}
+.item+.item{
+  margin-top:14px
+}
+.item summary{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px clamp(14px,3vw,24px);
+  cursor:pointer;
+  font-weight:700;
+  color:var(--verde-escuro);
+  list-style:none
+}
+.item summary::-webkit-details-marker{
+  display:none
+}
+.item summary::after{
+  content:"+";
+  margin-left:auto;
+  font-size:1.6rem
+}
+.item[open] summary::after{
+  content:"−"
+}
+.n{
+  flex:none;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--verde-escuro);
+  color:var(--verde-destaque)
+}
+.conteudo{
+  padding:6px clamp(16px,3vw,24px) 22px
+}
+.final{
+  text-align:center
+}
+.final p{
+  font-size:clamp(1.2rem,2.6vw,1.7rem);
+  font-weight:700;
+  max-width:40ch;
+  margin:0 auto 28px
+}
+
+/* ===== Botão Voltar ao Topo ===== */
+.btn-topo {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background-color: var(--verde-destaque);
+  color: var(--verde-escuro);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.2s;
+  z-index: 999;
+}
+
+.btn-topo:hover {
+  background-color: var(--verde-destaque-hover);
+  transform: translateY(-2px);
+}
+
+/* 10. Rodapé */
+.rodape {
+    background: var(--verde-escuro);
     color: var(--texto-claro);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .topo .caixa {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 72px;
+    padding: 70px 20px 0;
+    border-top: 5px solid var(--verde-destaque);
+}
 
-    width: min(1240px, 95%);   /* limita a largura */
-    margin-inline: auto;       /* centraliza */
-  }
+.rodape__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 40px;
+}
 
-  .logo {
-    align-items: center;
-    gap: .6rem;
-    text-decoration: none;
-  }
-
-  .logo {
-    background: #fff;
+.rodape__marca img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    display: block;
     padding: 8px 12px;
+    background: #fff;
     border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  }
+    margin-bottom: 16px;
+}
 
-  .logo img {
-    height: 65px;
-    display: block;
-  }
-  
-  .menu {
-    display: flex;
-    align-items: center;
-    gap: .25rem;
-    list-style: none;
-  }         
-  .menu a {
-    display: block;
-    white-space: nowrap; /* Impede que o texto quebre em duas linhas */
-    padding: .55rem .95rem;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: .97rem;
-    transition: background .2s, color .2s;
-    padding: .5rem .75rem;
-    font-size: .9rem;
-  }
+.rodape__marca p {
+    line-height: 1.7;
+    color: rgba(241, 245, 249, 0.8);
+    max-width: 340px;
+}
 
-  .menu a:hover {
-    background: rgba(255,255,255,.12);
-  }
-
-  .menu a[aria-current="page"] {
-    background: var(--verde-destaque);
-    color: var(--verde-escuro);
-  }
-
-  .menu-btn {
-    display: none;
-    background: none;
-    border: 2px solid var(--texto-claro);
-    color: var(--texto-claro);
-    border-radius: 10px;
-    padding: .4rem .7rem;
-    font: inherit;
+.rodape h4 {
+    font-size: 1.05rem;
     font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* ===== Hero ===== */
-  .hero {
-    background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
-    color: var(--texto-claro);
-    padding: 90px 24px 110px;
+    margin-bottom: 18px;
     position: relative;
-  }
+    padding-bottom: 10px;
+}
 
-  .hero::after {
+.rodape h4::after {
     content: "";
     position: absolute;
     left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 48px;
-    background: var(--bege);
-    clip-path: ellipse(60% 100% at 50% 100%);
-  }
-
-  .hero-interno {
-    max-width: 960px;
-    width: min(1240px, 95%);
-    margin: 0 auto;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    line-height: 1.12;
-    font-weight: 800;
-    max-width: 18ch;
-    letter-spacing: -.02em;
-    margin-bottom: 1.4rem;
-  }
-
-  .hero h1 span {
-    color: var(--verde-destaque);
-  }
-
-  .hero p {
-    font-size: 1.08rem;
-    opacity: .95;
-    max-width: 680px;
-    margin: 0 0 32px;
-  }
-
-  .botao {
-    display: inline-block;
-    background: var(--verde-destaque);
-    color: var(--verde-escuro);
-    font-weight: 700;
-    text-decoration: none;
-    padding: 14px 32px;
-    border-radius: 999px;
-    transition: background .2s, transform .2s;
-  }
-
-  .botao:hover {
-    background: var(--verde-destaque-hover);
-    transform: translateY(-2px);
-  }
-
-  /* ===== Seções ===== */
-  .secao {
-    padding: 80px 24px;
-  }
-  .secao.escura {
-    background: var(--verde-escuro);
-    color: var(--texto-claro);
-  }
-
-  .secao.branca {background: #fff;
-  }
-  .container-importancia {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .container-5r {max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .titulo {
-    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-    font-weight: 800;
-    color: var(--verde-escuro);
-    line-height: 1.25;
-    margin-bottom: 18px;
-  }
-
-  .escura .titulo {
-    color: var(--texto-claro);
-  }
-
-  .titulo::after {
-    content: "";
-    display: block;
-    width: 64px;
-    height: 5px;
+    bottom: 0;
+    width: 36px;
+    height: 3px;
     border-radius: 3px;
     background: var(--verde-destaque);
-    margin-top: 14px;
-  }
+}
 
-  .texto p {margin-bottom: 16px;
-    font-size: 1.05rem;
-    max-width: 72ch;
-  }
+.rodape ul {
+  list-style: none;
+}
+.rodape li { 
+  margin-bottom: 11px;
+}
 
-  .dividida {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
+.rodape a {
+    color: rgba(241, 245, 249, 0.85);
+    text-decoration: none;
+    transition: color .25s ease, padding-left .25s ease;
+}
 
-  .dividida.inversa {grid-template-columns: 1fr 1.1fr;
-  }
+.rodape ul a:hover {
+    color: var(--verde-destaque);
+    padding-left: 6px;
+}
 
-  .dividida.inversa .figura {
-    order: -1;
-  }
+.rodape__contato li {
+    display: flex;
+    gap: 10px;
+    line-height: 1.5;
+    color: rgba(241, 245, 249, 0.85);
+}
 
-  .destaque-conceito {
-    background: #fff;
-    border-left: 6px solid var(--verde-destaque);
-    border-radius: 0 var(--raio) var(--raio) 0;
-    padding: 22px 26px;
-    margin: 8px 0 22px;
-    font-weight: 600;
-    color: var(--verde-escuro);
-    font-size: 1.1rem;
-    box-shadow: 0 6px 20px rgba(12,74,46,.08);
-  }
+.rodape__contato a:hover {
+  color: var(--verde-destaque);
+}
 
-  /* ===== Espaço para figuras ===== */
-  .figura {margin: 0;
-  }
-  .figura .moldura {
-    border-radius: var(--raio);
-    overflow: hidden; background: #e6efe4;
-    box-shadow: 0 10px 30px rgba(12,74,46,.18);
-    aspect-ratio: 4 / 3;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .figura .moldura img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+/* Redes sociais */
+.rodape__redes {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
 
-  .figura .reservado {
+.rodape__redes a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.rodape__redes a:hover {
+  background: var(--verde-destaque);
+  transform: translateY(-4px);
+}
+
+.rodape__redes svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  transition: fill .25s ease;
+}
+
+.rodape__redes a:hover svg { fill: var(--verde-escuro); }
+
+/* Linha de direitos */
+.rodape__copy {
+  max-width: 1100px;
+  margin: 50px auto 0;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  font-size: .9rem;
+  color: rgba(241, 245, 249, 0.7);
+}
+
+html {
+  overflow-x: clip;   /* evita rolagem lateral sem quebrar o sticky */
+}
+body {
+  overflow-x: clip;
+}
+
+/* ===== Animação de entrada (só na abertura) ===== */
+@keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero .hero-interno > * { animation: entrar .7s ease both; }
+.hero .hero-interno > *:nth-child(2) { animation-delay: .12s; }
+.hero .hero-interno > *:nth-child(3) { animation-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* 11. Responsividade */
+@media (max-width:1140px){
+  .menu-btn{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--verde-escuro);padding:8px 16px 18px;max-height:calc(100dvh - 80px);overflow-y:auto}
+  .menu.aberto{display:flex}
+  .menu a{font-size:1rem;padding:12px 16px}
+}
+
+@media (max-width:800px){
+  .dividida{grid-template-columns:minmax(0,1fr)}
+  .inversa figure{order:1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+@media (max-width: 860px) {
+  .rodape__container { grid-template-columns: 1fr 1fr; }
+  .rodape__marca { grid-column: 1 / -1; }
+}
+
+@media (max-width: 800px) {
+  .rodape { padding-top: 50px; }
+  .rodape__container {
+    grid-template-columns: 1fr;
     text-align: center;
-    padding: 24px;
-    color: var(--verde-medio);
-    font-weight: 600;
-    font-size: .95rem;
-    border: 3px dashed var(--verde-medio);
-    border-radius: var(--raio);
-    margin: 14px; width: calc(100% - 28px);
-    height: calc(100% - 28px);
+    justify-items: center;
+    align-items: center;
+    gap: 34px;
+  }
+  .rodape__marca {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
   }
-
-  .figura .reservado strong {
-    font-size: 1.15rem;
-  }
-  .figura figcaption {
-    margin-top: 12px;
-    font-size: .9rem;
-    color: #475569;
-    text-align: center;
-  }
-
-  /* ===== Cards do lixo ===== */
-  .cards {display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin: 28px 0;
-  }
-
-  .card {
-    background: #fff;
-    border-radius: var(--raio);
-    padding: 28px 24px;
-    box-shadow: 0 8px 24px rgba(12,74,46,.1);
-    border-top: 6px solid var(--verde-destaque);
-    transition: transform .25s, box-shadow .25s;
-  }
-
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 30px rgba(12,74,46,.18);
-  }
-  .card .icone {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--verde-escuro);
-    color: var(--verde-destaque);
-    display: grid;
-    place-items: center;
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-  }
-
-  .card h3 {
-    color: var(--verde-escuro);
-    font-size: 1.1rem;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-
-  .card p { font-size: .98rem;
-  }
-  .fecho { font-weight: 700;
-    color: var(--verde-medio);
-    font-size: 1.1rem;
-  }
-
-  /* ===== 5 Rs ===== */
-  .rs {display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .r {
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(156,230,42,.35);
-    border-radius: var(--raio);
-    padding: 22px 16px;
-    text-align: center;
-    transition: background .25s, transform .25s;
-  }
-  .r:hover {
-    background: rgba(156,230,42,.16);
-    transform: translateY(-4px);
-  }
-  .r .letra {
-    font-size: 2.6rem;
-    font-weight: 800;
-    color: var(--verde-destaque);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-  .r h3 {
-    font-size: 1.05rem; 
-    margin-bottom: 8px;
-  }
-  .r p {
-    font-size: .9rem;
-    opacity: .92;
-    line-height: 1.55;
-  }
-
-  /* ===== Atitudes (acordeão) ===== */
-  .atitudes {display: grid;
-    gap: 14px;
-    margin-top: 8px;
-  }
-  .item {background: #fff;
-    border-radius: var(--raio);
-    box-shadow: 0 6px 18px rgba(12,74,46,.08);
-    overflow: hidden;
-  }
-  .item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 20px 24px;
-    font-weight: 700;
-    color: var(--verde-escuro);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 1.08rem;
-  }
-
-  .item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .item summary .n {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--verde-escuro);
-    color: var(--verde-destaque);
-    display: grid;
-    place-items: center;
-    font-size: .95rem;
-  }
-
-  .item summary::after {
-    content: "+";
-    margin-left: auto;
-    font-size: 1.6rem;
-    color: var(--verde-medio);
-    transition: transform .25s; }
-  .item[open] summary::after {
-    transform: rotate(45deg);
-  }
-
-  .item[open] summary {
-    background: #eef6e3;
-  }
-
-  .item .conteudo {
-    padding: 6px 24px 22px 74px;
-  }
-
-  /* ===== Chamada final ===== */
-  .final {
-    text-align: center;
-  }
-  .final p {font-size: clamp(1.2rem, 2.6vw, 1.7rem);
-    font-weight: 700;
-    max-width: 760px;
-    margin: 0 auto 28px;
-    line-height: 1.45;
-  }
-
-  .final .destaque {color: var(--verde-destaque);
-  }
-
-  /* ===== Botão Voltar ao Topo ===== */
-  .btn-topo {
-    position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
-    background-color: var(--verde-destaque);
-    color: var(--verde-escuro);
-    border: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    font-weight: 800;
-    font-size: 1.2rem;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s, transform 0.2s;
-    z-index: 999;
-  }
-
-  .btn-topo:hover {
-    background-color: var(--verde-destaque-hover);
-    transform: translateY(-2px);
-  }
-
-  /* ===== FOOTER ===== */
-  .rodape {
-      background: var(--verde-escuro);
-      color: var(--texto-claro);
-      padding: 70px 20px 0;
-      border-top: 5px solid var(--verde-destaque);
-  }
-
-  .rodape__container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1.2fr;
-      gap: 40px;
-  }
-
-  .rodape__marca img {
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-      display: block;
-      padding: 8px 12px;
-      background: #fff;
-      border-radius: 8px;
-      margin-bottom: 16px;
-  }
-
-  .rodape__marca p {
-      line-height: 1.7;
-      color: rgba(241, 245, 249, 0.8);
-      max-width: 340px;
-  }
-
-  .rodape h4 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      position: relative;
-      padding-bottom: 10px;
-  }
-
-  .rodape h4::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 36px;
-      height: 3px;
-      border-radius: 3px;
-      background: var(--verde-destaque);
-  }
-
-  .rodape ul { list-style: none; }
-  .rodape li { margin-bottom: 11px; }
-
-  .rodape a {
-      color: rgba(241, 245, 249, 0.85);
-      text-decoration: none;
-      transition: color .25s ease, padding-left .25s ease;
-  }
-
-  .rodape ul a:hover {
-      color: var(--verde-destaque);
-      padding-left: 6px;
-  }
-
-  .rodape__contato li {
-      display: flex;
-      gap: 10px;
-      line-height: 1.5;
-      color: rgba(241, 245, 249, 0.85);
-  }
-
-  .rodape__contato a:hover { color: var(--verde-destaque); }
-
-  /* Redes sociais */
-  .rodape__redes {
-    display: flex;
-    gap: 12px;
-    margin-top: 22px;
-  }
-
-  .rodape__redes a {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background .25s ease, transform .25s ease;
-  }
-
-  .rodape__redes a:hover {
-    background: var(--verde-destaque);
-    transform: translateY(-4px);
-  }
-
-  .rodape__redes svg {
-    width: 20px;
-    height: 20px;
-    fill: #fff;
-    transition: fill .25s ease;
-  }
-
-  .rodape__redes a:hover svg { fill: var(--verde-escuro); }
-
-  /* Linha de direitos */
-  .rodape__copy {
-    max-width: 1100px;
-    margin: 50px auto 0;
-    padding: 22px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    text-align: center;
-    font-size: .9rem;
-    color: rgba(241, 245, 249, 0.7);
-  }
-
-  html {
-  overflow-x: clip;   /* evita rolagem lateral sem quebrar o sticky */
-  }
-  body {
-    overflow-x: clip;
-  }
-
-  /* ===== Animação de entrada (só na abertura) ===== */
-  @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .hero .hero-interno > * { animation: entrar .7s ease both; }
-  .hero .hero-interno > *:nth-child(2) { animation-delay: .12s; }
-  .hero .hero-interno > *:nth-child(3) { animation-delay: .24s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  }
-
-  /* ===== Responsividade e Menu Mobile ===== */
-  @media (max-width: 860px) {
-    .menu-btn { display: block; }
-    .menu {
-      display: none;
-      position: absolute;
-      top: 72px;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      background: var(--fundo-menu);
-      padding: .6rem 4% 1.2rem;
-    }
-    .menu.aberto { display: flex; }
-    .materiais { grid-template-columns: repeat(2, 1fr); }
-    .grade-especiais { grid-template-columns: repeat(2, 1fr); }
-    .ponto { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 860px) {
-    .pilares { grid-template-columns: 1fr; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto !important; }
-  }
-
-  @media (max-width: 860px) {
-    .rodape__caixa { grid-template-columns: 1fr 1fr; }
-    .rodape__marca { grid-column: 1 / -1; }
-  }
-
-  @media (max-width: 800px) {
-    .rodape { padding-top: 50px; }
-    .rodape__container {
-      grid-template-columns: 1fr;
-      text-align: center;
-      justify-items: center;
-      align-items: center;
-      gap: 34px;
-    }
-    .rodape__marca {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .rodape__marca p { margin: 0 auto; }
-    .rodape h4::after { left: 50%; transform: translateX(-50%); }
-    .rodape__contato li { justify-content: center; }
-    .rodape__redes { justify-content: center; }
-    .rodape ul a:hover { padding-left: 0; }
-  }
-
-  @media (max-width: 768px) {
-    .dividida,
-    .dividida.inversa {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    .dividida.inversa .figura {
-      order: 0;
-    }
-
-    .cards {
-      grid-template-columns: 1fr;
-    }
-
-    .hero {
-      padding: 60px 16px 80px;
-    }
-
-    .secao {
-      padding: 50px 16px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .rs {
-      grid-template-columns: 1fr;
-    }
-  }
+  .rodape__marca p { margin: 0 auto; }
+  .rodape h4::after { left: 50%; transform: translateX(-50%); }
+  .rodape__contato li { justify-content: center; }
+  .rodape__redes { justify-content: center; }
+  .rodape ul a:hover { padding-left: 0; }
+}
 
 </style>
 </head>
@@ -752,26 +868,281 @@
         </div>
         <figure class="figura">
           <div class="moldura">
-            <!-- Para usar sua imagem: apague a <div class="reservado"> e descomente a linha abaixo -->
-            <!-- <img src="imagens/figura1.jpg" alt="Mãos segurando uma muda de planta"> -->
-            <div class="reservado"><strong>Figura 1</strong>Foto ou ilustração da harmonia entre natureza e ação humana (mãos segurando uma muda, floresta preservada ou os três pilares da sustentabilidade)</div>
+            <img src="img/mãos.jpg" alt="Mãos segurando uma muda de planta">
           </div>
-          <figcaption>Social, ambiental e econômico: os três pilares da sustentabilidade.</figcaption>
+          <figcaption>Pai e filho segurando uma muda de planta.</figcaption>
         </figure>
+      </div>
+    </section>
+    <section class="secao">
+      <div class="container">
+          <!-- Coluna da Esquerda: Imagem com legenda -->
+        <div class="dividida">
+          <figure class="pilares-imagem-wrapper">
+            <img 
+              src="img/pilares.jpg"
+              alt="Diagrama ilustrando os três pilares da sustentabilidade: Ambiental, Social e Econômico"
+            >
+            <figcaption>Os três pilares da sustentabilidade em equilíbrio.</figcaption>
+          </figure>
+
+          <!-- Coluna da Direita: Textos -->
+          <div class="pilares-texto">
+            <h2 class="titulo">Os Pilares da Sustentabilidade</h2>
+
+            <!-- Caixa branca de destaque -->
+            <div class="pilares-destaque-box">
+              <p>
+                Conhecidos como <em>Triple Bottom Line</em>, são as três dimensões essenciais — <strong>Ambiental, Social e Econômico</strong> — que precisam atuar em equilíbrio para garantir o desenvolvimento humano sem esgotar os recursos do planeta.
+              </p>
+            </div>
+            <!-- Texto explicativo complementar -->
+            <div class="pilares-descricao">
+              <p>
+                Na prática, o <strong>Pilar Ambiental</strong> foca na preservação dos recursos naturais e controle de resíduos; o <strong>Pilar Social</strong> trata da qualidade de vida, saúde e inclusão das pessoas; e o <strong>Pilar Econômico</strong> busca gerar riqueza e empregos de forma ética e circular.
+              </p>
+              <p>
+                O verdadeiro desenvolvimento sustentável só acontece quando as três áreas funcionam juntas, garantindo benefícios duradouros para toda a sociedade.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="pilares-grid">
+          <!-- Pilar 1 -->
+          <article class="pilar-card">
+            <div class="pilar-icone ambiental">🌱</div>
+            <h3>1. Pilar Ambiental <span>(Planeta)</span></h3>
+            <p class="pilar-resumo">
+              Foca na preservação e conservação do meio ambiente e dos recursos naturais para as gerações atuais e futuras.
+            </p>
+            <ul class="pilar-lista">
+              <li>
+                <strong>Gestão de recursos:</strong> Uso consciente de água, energia e matérias-primas, além da transição para fontes renováveis.
+              </li>
+              <li>
+                <strong>Controle de impactos:</strong> Redução da poluição, descarte e reciclagem correta de resíduos e proteção da biodiversidade.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pilar 2 -->
+          <article class="pilar-card">
+            <div class="pilar-icone social">🤝</div>
+            <h3>2. Pilar Social <span>(Pessoas)</span></h3>
+            <p class="pilar-resumo">
+              Trata do bem-estar humano, da igualdade e da justiça dentro das comunidades e organizações.
+            </p>
+            <ul class="pilar-lista">
+              <li>
+                <strong>Qualidade de vida:</strong> Acesso à saúde, educação, saneamento básico e condições dignas e seguras de trabalho.
+              </li>
+              <li>
+                <strong>Inclusão e equidade:</strong> Respeito aos direitos humanos, diversidade e fortalecimento de cooperativas e comunidades locais.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pilar 3 -->
+          <article class="pilar-card">
+            <div class="pilar-icone economico">♻️</div>
+            <h3>3. Pilar Econômico <span>(Lucro)</span></h3>
+            <p class="pilar-resumo">
+              Refere-se à capacidade de gerar riqueza, empregos e inovação de forma ética, viável e duradoura.
+            </p>
+            <ul class="pilar-lista">
+              <li>
+                <strong>Crescimento responsável:</strong> Geração de resultados financeiros sem degradação ambiental ou exploração social.
+              </li>
+              <li>
+                <strong>Economia circular:</strong> Modelos de negócio que reaproveitam materiais e transformam resíduos em novos produtos.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Box de conclusão -->
+        <div class="pilares-conexao">
+          <h3>Como os pilares se conectam</h3>
+          <p>
+            O verdadeiro desenvolvimento sustentável acontece quando as três áreas funcionam juntas. Ações apenas <strong>sociais e econômicas</strong> são justas, mas podem esgotar recursos naturais; já o foco apenas em <strong>economia e meio ambiente</strong> é viável, mas pode excluir pessoas. O equilíbrio entre os três garante benefícios duradouros para toda a sociedade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="materiais">
+      <div class="container">
+
+        <h2 class="titulo">Quanto tempo o lixo leva para sumir da natureza?</h2>
+        <p class="intro">
+          Alumínio, papel e papelão, plástico (especialmente o PET) e vidro são os materiais recicláveis mais
+          destacados no Brasil e no mundo. Quando descartados do jeito errado, levam de poucos meses a milhares
+          de anos para se degradar. Reciclar é o que interrompe esse ciclo.
+        </p>
+
+        <!-- Tempo de degradação -->
+        <div class="bloco">
+          <h3>Principais materiais e seu tempo na natureza</h3>
+          <p class="sub">Quanto maior a barra, mais tempo o material permanece no ambiente.</p>
+
+          <div class="tempo" id="tempo">
+            <div class="tempo-item">
+              <div class="tempo-topo"><span class="tempo-nome">Papel e papelão</span><span class="tempo-valor">3 a 6 meses</span></div>
+              <div class="barra"><i data-w="6%"></i></div>
+              <p>Têm altíssimo índice de coleta e reinserção na indústria, economizando água e evitando o corte de árvores.</p>
+              <small>Jornais levam de 2 a 6 semanas.</small>
+            </div>
+
+            <div class="tempo-item">
+              <div class="tempo-topo"><span class="tempo-nome">Latas de aço</span><span class="tempo-valor">Cerca de 10 anos</span></div>
+              <div class="barra"><i data-w="18%"></i></div>
+              <p>Muito usadas em alimentos em conserva, são facilmente separadas por ímãs nas usinas de triagem.</p>
+            </div>
+
+            <div class="tempo-item">
+              <div class="tempo-topo"><span class="tempo-nome">Latas de alumínio</span><span class="tempo-valor">200 a 500 anos</span></div>
+              <div class="barra"><i data-w="45%"></i></div>
+              <p>É o material mais reciclado no Brasil, que é líder mundial no setor. Pode ser reaproveitado infinitamente sem perder qualidade.</p>
+            </div>
+
+            <div class="tempo-item">
+              <div class="tempo-topo"><span class="tempo-nome">Plásticos (PET, sacolas, embalagens)</span><span class="tempo-valor">Mais de 400 anos</span></div>
+              <div class="barra"><i data-w="70%"></i></div>
+              <p>Muito presentes no dia a dia, têm alto valor na fabricação de novas embalagens, fibras têxteis e móveis.</p>
+              <small>Sacolas plásticas levam de décadas a centenas de anos.</small>
+            </div>
+
+            <div class="tempo-item">
+              <div class="tempo-topo"><span class="tempo-nome">Vidro</span><span class="tempo-valor">Mais de 1.000 anos</span></div>
+              <div class="barra"><i data-w="100%"></i></div>
+              <p>É 100% reciclável e pode ser derretido várias vezes sem perda de pureza ou de material.</p>
+              <small>Alguns estudos apontam tempo indeterminado.</small>
+            </div>
+          </div>
+          <p class="escala">Escala ilustrativa para comparação entre os materiais.</p>
+        </div>
+
+        <!-- Por que varia -->
+        <div class="bloco">
+          <h3>Por que o tempo de decomposição varia tanto?</h3>
+          <p class="sub">Dois fatores explicam a diferença.</p>
+          <div class="duas-col">
+            <div class="caixa-info">
+              <h4>Composição química</h4>
+              <p>Materiais de fibras naturais, como o papel, são rapidamente consumidos por fungos e bactérias. Já os sintéticos ou minerais, como plástico e vidro, não são facilmente reconhecidos pelos microrganismos da natureza.</p>
+            </div>
+            <div class="caixa-info">
+              <h4>Condições ambientais</h4>
+              <p>Sol, umidade, calor e oxigênio aceleram ou retardam o processo. Em aterros sanitários fechados, sem luz e sem ar, até o papel demora muito mais para sumir.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cores da coleta seletiva -->
+        <div class="bloco">
+          <h3>As cores da coleta seletiva</h3>
+          <p class="sub">
+            No Brasil, o Conselho Nacional do Meio Ambiente (CONAMA) define cores para separar os resíduos e
+            evitar que os recicláveis sejam contaminados pelo lixo comum.
+          </p>
+          <div class="lixeiras">
+            <div class="lixeira">
+              <div class="lixeira-cor c-azul"><span>Azul</span><span>Papel e papelão</span></div>
+              <p>Jornais, revistas, caixas de papelão, folhas de caderno e envelopes.</p>
+            </div>
+            <div class="lixeira">
+              <div class="lixeira-cor c-vermelho"><span>Vermelho</span><span>Plástico</span></div>
+              <p>Garrafas PET, potes de alimentos, embalagens de produtos de limpeza e sacolas.</p>
+            </div>
+            <div class="lixeira">
+              <div class="lixeira-cor c-verde"><span>Verde</span><span>Vidro</span></div>
+              <p>Garrafas de bebidas, potes de conserva, frascos de perfume e copos comuns.</p>
+            </div>
+            <div class="lixeira">
+              <div class="lixeira-cor c-amarelo"><span>Amarelo</span><span>Metal</span></div>
+              <p>Latas de alumínio (refrigerante e cerveja), latas de aço (conservas) e tampas metálicas.</p>
+            </div>
+            <div class="lixeira">
+              <div class="lixeira-cor c-marrom"><span>Marrom</span><span>Orgânico</span></div>
+              <p>Restos de comida, cascas de frutas e legumes, borra de café e folhas secas. Vai para compostagem.</p>
+            </div>
+            <div class="lixeira">
+              <div class="lixeira-cor c-cinza"><span>Cinza</span><span>Rejeito</span></div>
+              <p>Lixo que não pode ser reaproveitado nem reciclado e segue para o aterro sanitário.</p>
+            </div>
+          </div>
+          <p class="nota">
+            Existem ainda cores menos comuns em casa: preto para madeira, laranja para resíduos perigosos como
+            pilhas e baterias, branco para lixo hospitalar e roxo para resíduos radioativos.
+          </p>
+        </div>
+
+        <!-- Rejeitos -->
+        <div class="bloco">
+          <div class="rejeitos">
+            <h3>O que NÃO pode ser reciclado</h3>
+            <p>
+              Muitos itens parecem recicláveis, mas têm mistura de materiais ou sujeira que inviabiliza o processo
+              nas cooperativas. Eles devem ir para a lixeira cinza.
+            </p>
+            <div class="rej-grid">
+              <div class="rej-item">
+                <strong>Papéis engordurados ou sujos</strong>
+                <span>Caixas de pizza com gordura, guardanapos usados, papel higiênico e lenços de papel contaminam o lote de papel limpo.</span>
+              </div>
+              <div class="rej-item">
+                <strong>Papéis plastificados ou metalizados</strong>
+                <span>Papel carbono, fotografias, notas fiscais (papel térmico), adesivos e embalagens metalizadas, como pacotes de salgadinho e biscoito, dificultam a separação das fibras.</span>
+              </div>
+              <div class="rej-item">
+                <strong>Vidros especiais</strong>
+                <span>Espelhos, lâmpadas (que exigem descarte específico), vidros temperados como travessas tipo Marinex, cristais e telas de celular ou TV estragam o derretimento do vidro comum.</span>
+              </div>
+              <div class="rej-item">
+                <strong>Plásticos e espumas específicos</strong>
+                <span>Esponjas de cozinha, cabos de panela (baquelite), tomadas, fraldas descartáveis e absorventes não são reaproveitados na reciclagem tradicional.</span>
+              </div>
+              <div class="rej-item">
+                <strong>Metais contaminados ou perigosos</strong>
+                <span>Latas de tinta, verniz, solventes e inseticidas (aerossóis), esponjas de aço e clipes enferrujados.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dica">
+            <strong>Dica prática:</strong> antes de descartar embalagens plásticas, de vidro ou metal na coleta
+            seletiva, passe uma água rápida ou limpe com um guardanapo usado para tirar o excesso de alimento.
+            Isso evita mau cheiro e atração de insetos, e facilita o trabalho dos catadores.
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- Importância e lixo -->
     <section class="secao branca" id="meio-ambiente">
-      <div class="container-importancia">
+      <div class="container">
         <div class="dividida inversa">
-          <figure class="figura">
-            <div class="moldura">
-              <!-- <img src="imagens/figura2.jpg" alt="Infográfico do tempo de decomposição dos materiais"> -->
-              <div class="reservado"><strong>Figura 2</strong>Infográfico do tempo de decomposição dos materiais (plástico, vidro, papel) ou imagem da coleta seletiva com lixeiras coloridas</div>
-            </div>
-            <figcaption>Cada material leva um tempo diferente para desaparecer da natureza.</figcaption>
-          </figure>
+          
+          <!-- COLUNA COM AS DUAS FIGURAS EMPILHADAS -->
+          <div class="figuras-duplas">
+            <figure class="figura figura-clicavel">
+              <div class="moldura">
+                <!-- Quando colocar a imagem real, descomente a linha abaixo e apague a div .reservado -->
+                <img src="img/decomposicao.jpg" alt="Infográfico do tempo de decomposição dos materiais">
+              </div>
+              <figcaption>Cada material leva um tempo diferente para desaparecer da natureza.</figcaption>
+            </figure>
+
+            <figure class="figura figura-clicavel">
+              <div class="moldura">
+                <!-- Quando colocar a imagem real, descomente a linha abaixo e apague a div .reservado -->
+                <img src="img/descarte.jpg" alt="Coleta seletiva com lixeiras coloridas">
+              </div>
+              <figcaption>A separação correta facilita a reciclagem e reduz os impactos ambientais.</figcaption>
+            </figure>
+          </div>
+
           <div class="texto">
             <h2 class="titulo">A importância de proteger o meio ambiente e o impacto do lixo</h2>
             <p>O meio ambiente é o sistema que sustenta toda a vida na Terra. É dele que tiramos o ar que respiramos, a água que bebemos, os alimentos que consumimos e as matérias-primas para tudo o que produzimos.</p>
@@ -800,9 +1171,18 @@
       </div>
     </section>
 
+    <!-- LIGHTBOX / MODAL DE IMAGEM AMPLIADA -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+      <button class="lightbox-fechar" id="lightboxFechar" aria-label="Fechar imagem">✕</button>
+      <div class="lightbox-conteudo">
+        <img id="lightboxImg" src="" alt="">
+        <p id="lightboxLegenda"></p>
+      </div>
+    </div>
+
     <!-- 5 Rs -->
     <section class="secao escura" id="o-que-fazer">
-      <div class="container-5r">
+      <div class="container">
         <h2 class="titulo">O que podemos fazer para contribuir?</h2>
         <p style="max-width:70ch">A mudança começa dentro de casa e nas nossas atitudes diárias. Confira práticas simples que você pode adotar hoje mesmo. Comece aplicando os 5 Rs da Sustentabilidade:</p>
         <div class="rs">
@@ -846,7 +1226,7 @@
   </main>
 
   <!-- Botão flutuante para voltar ao topo -->
-  <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo">↑</button>
+  <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo" hidden>↑</button>
 
   <!-- ===== FOOTER ===== -->
   <footer class="rodape" id="contato">
@@ -878,7 +1258,7 @@
         <li><a href="quem-somos.html">Quem somos</a></li>
         <li><a href="nossa-historia.html">Nossa história</a></li>
         <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
-        <li><a href="#">Educação Ambiental</a></li>
+        <li><a href="educacao-ambiental.html">Educação Ambiental</a></li>
         <li><a href="projetos.html">Projetos</a></li>
         <li><a href="transparencia.html">Transparência</a></li>
         </ul>
@@ -902,34 +1282,57 @@
   </footer>
 
   <script>
+  (() => {
+    const lightbox = document.getElementById('lightbox');
+    const imagem = document.getElementById('lightboxImg');
+    const legenda = document.getElementById('lightboxLegenda');
+    const botaoFechar = document.getElementById('lightboxFechar');
+
+    function abrirLightbox(img) {
+      imagem.src = img.src;
+      imagem.alt = img.alt;
+      legenda.textContent =
+        img.closest('figure')?.querySelector('figcaption')?.textContent.trim() || img.alt;
+
+      lightbox.classList.add('ativo');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden'; // trava a rolagem do fundo
+    }
+
+    function fecharLightbox() {
+      lightbox.classList.remove('ativo');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.foto-historia img, .figura-clicavel img').forEach(img => {
+      img.addEventListener('click', () => abrirLightbox(img));
+    });
+
+    botaoFechar.addEventListener('click', fecharLightbox);
+
+    // fecha ao clicar no fundo escuro
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) fecharLightbox();
+    });
+
+    // fecha com a tecla Esc
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') fecharLightbox();
+    });
+  })();
+    
     // Menu no celular
     const menuBtn = document.getElementById('menuBtn');
     const menu = document.getElementById('menu');
-
-    menuBtn.addEventListener('click', () => {
-      const aberto = menu.classList.toggle('aberto');
+    function abrirMenu(aberto) {
+      menu.classList.toggle('aberto', aberto);
       menuBtn.setAttribute('aria-expanded', aberto);
       menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
-    });
-
-    // Fecha o menu ao clicar em uma seção
-    document.querySelectorAll('#menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.remove('aberto');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = 'Menu';
-      });
-    });
-
-    // Gravuras: se a imagem carregar, esconde o espaço reservado; se não, mantém o aviso
-    document.querySelectorAll('.gravura img').forEach(img => {
-    const figura = img.closest('.gravura');
-    const mostrar = () => figura.classList.add('tem-imagem');
-    const esconder = () => { img.style.display = 'none'; };
-    if (img.complete && img.naturalWidth > 0) mostrar();
-    img.addEventListener('load', mostrar);
-    img.addEventListener('error', esconder);
-    });
+    }
+    menuBtn.addEventListener('click', () => abrirMenu(!menu.classList.contains('aberto')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMenu(false); });
 
     // Mostra o botão de voltar ao topo ao rolar a página
     window.addEventListener('scroll', () => {
@@ -944,6 +1347,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     document.getElementById('ano').textContent = new Date().getFullYear();
-  </script>
+
+  // Data da página
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Barras de decomposição enchem quando aparecem na tela
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = e.target.firstElementChild;
+      i.style.width = i.dataset.w;
+      observador.unobserve(e.target);
+    });
+  });
+  document.querySelectorAll('.barra i').forEach(b => observador.observe(b.parentElement));
+</script>
 </body>
 </html>
