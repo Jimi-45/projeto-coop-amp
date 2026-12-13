@@ -282,45 +282,97 @@
       font-size: 1.02rem;
     }
 
-    /* ===== Espaços Reservados para Imagens ===== */
+    /* ===== Figuras ===== */
     .espaco-imagem {
-      margin-top: 1.5rem;
-      background-color: var(--fundo-claro);
-      border: 2px dashed var(--verde-medio);
-      border-radius: var(--raio);
-      padding: 1.5rem 1rem;
-      text-align: center;
-      color: var(--verde-escuro);
+      width: 100%;
+      max-width: 720px;
+      margin: 28px auto;            /* centraliza */
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(12, 74, 46, .10);
     }
 
     .espaco-imagem img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 10px;
       display: block;
-      margin: 0 auto;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: opacity .2s;
     }
 
-    .placeholder-box {
-      display: flex;
+    .espaco-imagem img:hover { opacity: .9; }
+
+    .espaco-imagem figcaption {
+      padding: 12px 18px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--verde-escuro);
+      border-top: 4px solid var(--verde-destaque);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 180px;
-      gap: 0.5rem;
+      gap: 14px;
+      padding: 20px;
+      background: rgba(0, 0, 0, .88);
     }
 
-    .placeholder-box span.icone {
-      font-size: 2rem;
+    .lightbox.ativo { display: flex; animation: aparecer .25s ease; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
     }
 
-    .placeholder-box strong {
+    .lightbox p {
+      margin: 0;
+      color: #fff;
       font-size: 1rem;
+      text-align: center;
     }
 
-    .placeholder-box small {
-      color: #475569;
-      font-size: 0.85rem;
+    .lightbox-fechar {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: #fff;
+      color: #0b4a2a;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .lightbox-fechar:hover { background: #8be000; transform: rotate(90deg); }
+
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }   
+
+    .espaco-imagem figcaption {
+      padding: 12px 18px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--verde-escuro);
+      border-top: 4px solid var(--verde-destaque);
     }
 
     /* ===== Botão Voltar ao Topo ===== */
@@ -539,6 +591,12 @@
   </style>
 </head>
 <body>
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-fechar" id="lightboxFechar" aria-label="Fechar imagem">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxLegenda"></p>
+  </div>
 
   <!-- Cabeçalho -->
   <header>
@@ -616,7 +674,10 @@
       </ul>
 
       <figure class="espaco-imagem">
-        <img src="img/danos-oleo.jpg" alt="Impacto ambiental do descarte incorreto de óleo">
+        <img src="img/danos-oleo.jpg" alt="Impacto ambiental do descarte incorreto de óleo" loading="lazy">
+        <figcaption>
+          Figura 1: Possíveis danos causados por descarte incorreto do óleo.
+        </figcaption>
       </figure>
     </section>
 
@@ -646,7 +707,10 @@
       </ol>
 
       <figure class="espaco-imagem">
-        <img src="img/preparar-oleo.jpg" alt="Passos de 1 a 4 para preparar o oleo para descarte">
+        <img src="img/preparar-oleo.jpg" alt="Passos de 1 a 4 para preparar o oleo para descarte" loading="lazy">
+        <figcaption>
+          Figura 2: Instruções para preparar o óleo para descarte.
+        </figcaption>
       </figure>
     </section>
 
@@ -686,7 +750,7 @@
         <li><a href="quem-somos.html">Quem somos</a></li>
         <li><a href="nossa-historia.html">Nossa história</a></li>
         <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
-        <li><a href="#">Educação Ambiental</a></li>
+        <li><a href="educacao-ambiental.html">Educação Ambiental</a></li>
         <li><a href="projetos.html">Projetos</a></li>
         <li><a href="transparencia.html">Transparência</a></li>
         </ul>
@@ -712,9 +776,43 @@
   
   <!-- JavaScript para interatividade mobile -->
   <script>
+
     const btnMenu = document.getElementById('btnMenu');
     const menuLista = document.getElementById('menuLista');
     const btnTopo = document.getElementById('btnTopo');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxLegenda = document.getElementById('lightboxLegenda');
+    const btnFechar = document.getElementById('lightboxFechar');
+
+    function abrirLightbox(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      const legenda = img.closest('figure').querySelector('figcaption');
+      lightboxLegenda.textContent = legenda ? legenda.textContent : '';
+      lightbox.classList.add('ativo');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharLightbox() {
+      lightbox.classList.remove('ativo');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.espaco-imagem img').forEach(img => {
+      img.addEventListener('click', () => abrirLightbox(img));
+    });
+
+    btnFechar.addEventListener('click', fecharLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) fecharLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') fecharLightbox();
+    });
 
     // Abre e fecha o menu no celular
     btnMenu.addEventListener('click', () => {
