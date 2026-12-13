@@ -24,6 +24,9 @@
     --laranja: #e8710a;
     --laranja-claro: #fff1e0;
     --raio: 14px;
+    --sombra:0 8px 24px rgba(12,74,46,.1);
+    --espaco:clamp(48px,7vw,80px);
+    --gap:clamp(16px,2.5vw,24px)
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -184,6 +187,64 @@
     letter-spacing: -.01em;
   }
   section.bloco p + p { margin-top: 1rem; }
+  .titulo{
+    font-size:clamp(1.55rem,3.5vw,2.3rem);
+    color:var(--verde-escuro);
+    margin-bottom:24px
+  }
+  .titulo::after{
+    content:"";
+    display:block;
+    width:64px;
+    height:5px;
+    border-radius:3px;
+    background:var(--verde-destaque);
+    margin-top:14px
+  }
+  .dividida{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(28px,5vw,56px);
+    align-items:center;
+    margin-bottom: 50px;
+  }
+  .destaque-conceito{
+    background:#fff;
+    border-left:6px solid var(--verde-destaque);
+    border-radius:0 var(--raio) var(--raio) 0;
+    padding:20px 24px;
+    margin-bottom:20px;
+    font-weight:600;
+    color:var(--verde-escuro);
+    box-shadow:var(--sombra)
+  }
+  figure img{
+    width:100%;
+    border-radius:var(--raio);
+    box-shadow:var(--sombra)
+  }
+  figcaption{
+    margin-top:10px;
+    font-size:.88rem;
+    text-align:center;
+    color:#475569
+  }
+  .moldura{
+    aspect-ratio:4/3;
+    display:grid
+  }
+  .moldura img{
+    height:100%;
+    object-fit:cover
+  }
+  /* ===== Beneficios ===== */
+
+  .beneficios {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 1170px;      /* ajuste para a largura das outras seções */
+    margin-inline: auto;
+  }
 
   /* ===== Gravuras (imagens) ===== */
   .gravura {
@@ -580,6 +641,11 @@
     .grade-especiais { grid-template-columns: repeat(2, 1fr); }
     .ponto { grid-template-columns: 1fr; }
   }
+  @media (max-width:800px){
+    .dividida{grid-template-columns:minmax(0,1fr)}
+    .inversa figure{order:1}
+  }
+
   @media (max-width: 520px) {
     .dica { grid-template-columns: 1fr; }
     .grade-especiais { grid-template-columns: 1fr; }
@@ -653,13 +719,48 @@
     </div>
   </section>
 
-  <!-- ===== Gravura 1 ===== -->
-  <section class="bloco" style="padding-top: 1rem; padding-bottom: 0;">
-    <div class="container">
-      <figure class="gravura">
-        <img src="img/coleta-seco-umido.png" alt="Coleta Seletiva Solidária: separe o lixo úmido do lixo seco">
-        <div class="vazio">Gravura 1 – Coleta Seletiva Solidária: Lixo Úmido e Lixo Seco</div>
+  <!-- ===== O que é coleta seletiva ===== -->
+  <section class="secao" id="o-que-e">
+    <div class="container dividida">
+      <div class="texto">
+        <h2 class="titulo">O que é Coleta Seletiva?</h2>
+        <p class="destaque-conceito">Coleta seletiva é o processo de recolhimento separado dos resíduos que foram previamente divididos por quem os gerou (em casas, empresas ou escolas) de acordo com a sua composição — como papel, plástico, metal, vidro e matéria orgânica.
+        O objetivo principal desse sistema é evitar que os materiais recicláveis se misturem ao lixo comum (orgânico e rejeitos), o que os sujaria e inviabilizaria o seu reaproveitamento pela indústria</p>
+      </div>
+      <figure class="figura">
+        <div class="moldura">
+          <img src="img/coleta-seco-umido.png" alt="Duas lixeiras de lixo úmido e seco">
+        </div>
+        <figcaption>Figura 1: Duas lixeiras de lixo úmido e seco.</figcaption>
       </figure>
+    </div>
+  </section>
+  <section class="secao" id="o-que-e">
+    <div class="container dividida">
+      <figure class="figura">
+        <div class="moldura">
+          <img src="img/etapas(1).jpg" alt="Processo de coleta seletiva desde casa até a cooperativa">
+        </div>
+        <figcaption>Figura 2: Coleta seletiva desde casa até a Cooperativa.</figcaption>
+      </figure>
+      <div class="texto">
+        <h2 class="titulo">Como funciona o processo na prática.</h2>
+        <p>1 - Separação na fonte: O cidadão ou empresa separa o lixo seco (reciclável) do lixo úmido (orgânico e rejeito).</p>
+        <p>2 - Recolhimento diferenciado: Caminhões específicos da prefeitura ou de cooperativas de catadores passam em dias e horários programados, ou o material é levado até pontos de entrega voluntária (PEVs / Ecopontos).</p>
+        <p>3 - Triagem: O material recolhido vai para centrais de triagem ou cooperativas, onde trabalhadores separam os resíduos por tipo específico (por exemplo, separando plástico duro de plástico mole, vidro transparente de vidro colorido).</p>
+        <p>4 - Destinação final: Os materiais separados são prensados, enfardados e vendidos para indústrias recicladoras, onde voltam a ser matéria-prima para novos produtos.</p>
+      </div>
+    </div>
+  </section>
+  <section class="beneficios">
+    <div class="texto">
+      <h2 class="titulo">Principais Benefícios.</h2>
+    </div>
+    <div class="passo-a-passo texto">
+      <strong>Ambiental:</strong> Reduz a extração de recursos naturais (como árvores, petróleo e minérios), economiza água e energia na fabricação de novos produtos e diminui o volume de lixo enviado aos aterros sanitários.
+    </div>
+    <div class="passo-a-passo texto">
+      <strong>Social e econômico:</strong> Gera trabalho e renda direta para milhares de catadores e trabalhadores de cooperativas de reciclagem, além de movimentar a economia circular.
     </div>
   </section>
 
@@ -682,7 +783,9 @@
 
       <figure class="gravura">
         <img src="img/reciclaveis.jpg" alt="Infográfico: o que é reciclável – plástico, vidro, papel e metal">
-        <div class="vazio">Gravura 2 – Infográfico “O que é reciclável”: Plástico, Vidro, Papel e Metal</div>
+        <figcaption>
+          Figura 2: O que é reciclável: Plástico, Vidro, Papel e Metal.
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -715,7 +818,9 @@
         </ul>
         <figure class="gravura">
           <img src="img/tag-laranja.jpg" alt="Quadro laranja: o que não é reciclável e deve continuar sendo enviado para a coleta convencional">
-          <div class="vazio">Gravura 3 – Quadro laranja “O que não é reciclável e deve continuar sendo enviado para coleta convencional”</div>
+          <figcaption>
+            Figura 3: O que não é reciclável e deve continuar sendo enviado para coleta convencional.
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -797,7 +902,9 @@
 
         <figure class="gravura">
           <img src="img/Designer.png" alt="Banner Ponto Ecológico: descarte de pilhas, lâmpadas, pneus e eletroeletrônicos, com o logo da Prefeitura de Amparo">
-          <div class="vazio">Gravura 4 – Banner “Ponto Ecológico — Descarte de Pilhas, Lâmpadas, Pneus e Eletroeletrônicos” com o logo da Prefeitura de Amparo</div>
+          <figcaption>
+            Figura 4: Ponto Ecológico — Descarte de Pilhas, Lâmpadas, Pneus e Eletroeletrônicos.
+          </figcaption>
         </figure>
       </div>
     </div>

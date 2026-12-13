@@ -335,29 +335,22 @@ figcaption{
 
 /* Botão X circular (branco normal, verde-limão no hover) */
 .lightbox-fechar {
-  position: fixed;
-  top: 20px;
+  position: absolute;
+  top: 18px;
   right: 24px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
   border: none;
-  background: #ffffff;
-  color: #0f172a;
-  font-size: 1.25rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b4a2a;
+  font-size: 2rem;
+  line-height: 1;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  transition: background .2s, transform .2s;
 }
 
-.lightbox-fechar:hover {
-  background: var(--destaque, #a3e635); /* Usa sua variável --destaque ou verde-limão */
-  color: #052e16;
-  transform: scale(1.08);
-}
+.lightbox-fechar:hover { background: #8be000; transform: rotate(90deg); }
 
 
 /* 6. Grades: ajustam as colunas sozinhas */
