@@ -1,0 +1,147 @@
+<!-- Seção "Sustentabilidade e conclusão" - cole <style>, <section> e <script> na sua página.
+     Usa as variáveis do seu :root (os valores após a vírgula são só reserva).
+     CONFERIR: o valor de CO2 (142.916,48 t) parece alto demais para 903,65 t recicladas. -->
+<style>
+.eco-sus{--ve:var(--verde-escuro,#0c4a2e);--vm:var(--verde-medio,#156e45);--vd:var(--verde-destaque,#9ce62a);
+  --tc:var(--texto-claro,#f4f8f1);--te:var(--texto-escuro,#1e293b);--fc:var(--fundo-claro,#f6f3ea);
+  --lj:var(--laranja,#e8710a);--ljc:var(--laranja-claro,#fff1e0);--r:var(--raio,14px);--g:var(--gap,clamp(16px,2.5vw,24px));
+  background:var(--fc);color:var(--te);padding:0 16px var(--espaco,clamp(48px,7vw,80px));margin-top:calc(var(--g) - var(--espaco,clamp(48px,7vw,80px)));line-height:1.7;scroll-margin-top:80px}
+.eco-sus *{box-sizing:border-box}
+.eco-sus .caixa{max-width:912px;margin:auto;background:#fff;padding:clamp(20px,4vw,48px);border-radius:var(--r);box-shadow:var(--sombra,0 8px 24px rgba(12,74,46,.1))}
+.eco-sus h2,.eco-sus h3{color:var(--ve);line-height:1.25;margin:0 0 12px}
+.eco-sus h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+.eco-sus h3{font-size:1.35rem;margin-top:48px}
+.eco-sus p{margin:0 0 16px;max-width:70ch}
+.eco-sus ul{list-style:none;padding:0;margin:0}
+
+.eco-sus .fluxo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--g);margin-top:24px}
+.eco-sus .num{padding:20px 24px;border-radius:var(--r)}
+.eco-sus .num strong{display:block;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--ve)}
+.eco-sus .num.dest{background:var(--ve);color:var(--tc)}
+.eco-sus .num.dest strong{color:var(--vd)}
+.eco-sus .seta{color:var(--vm);font-size:1.6rem}
+
+.eco-sus .barras li{display:grid;grid-template-columns:150px 1fr 80px;gap:12px;align-items:center;padding:5px 0}
+.eco-sus .trilho{height:14px;background:var(--fc);border-radius:99px;overflow:hidden}
+.eco-sus .trilho i{display:block;height:100%;width:var(--w);background:var(--vm);border-radius:99px;transition:width 1s ease}
+.eco-sus .barras b{text-align:right;color:var(--ve)}
+.eco-sus .barras .rejeito i{background:var(--lj)}
+.eco-sus.animar .trilho i{width:0}
+.eco-sus.animar.visivel .trilho i{width:var(--w)}
+.eco-sus small{display:block;margin-top:8px;opacity:.75}
+
+.eco-sus .grandes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--g)}
+.eco-sus .grandes .num{background:var(--ve);color:var(--tc)}
+.eco-sus .grandes strong{color:var(--vd);font-size:clamp(1.6rem,3vw,2.1rem)}
+.eco-sus .recursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:var(--g)}
+.eco-sus .recursos li{background:var(--fc);border-radius:var(--r);padding:12px 16px}
+.eco-sus .recursos b{display:block;font-size:1.25rem;color:var(--ve)}
+.eco-sus .economia{margin-top:var(--g);padding:18px 24px;background:var(--ljc);border-left:6px solid var(--lj);border-radius:var(--r)}
+.eco-sus .economia strong{color:var(--ve);font-size:1.3rem}
+
+.eco-sus .conclusao{margin-top:56px;padding-top:40px;border-top:2px solid var(--fc)}
+.eco-sus .beneficios li{position:relative;padding-left:22px;margin-bottom:8px}
+.eco-sus .beneficios li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--vm)}
+.eco-sus .ods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:24px}
+.eco-sus .ods li{background:var(--ve);color:var(--tc);border-radius:var(--r);padding:16px}
+.eco-sus .ods b{display:block;color:var(--vd);font-size:1.5rem}
+.eco-sus details{background:var(--fc);border-radius:var(--r);padding:14px 20px;margin-bottom:12px}
+.eco-sus summary{cursor:pointer;font-weight:700;color:var(--ve)}
+.eco-sus summary:focus-visible{outline:3px solid var(--lj);outline-offset:4px}
+.eco-sus details p{margin:12px 0 0}
+
+@media (max-width:600px){
+  .eco-sus .fluxo{grid-template-columns:1fr}
+  .eco-sus .seta{transform:rotate(90deg);justify-self:center}
+  .eco-sus .barras li{grid-template-columns:1fr auto;gap:2px 12px}
+  .eco-sus .trilho{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.eco-sus .trilho i{transition:none}}
+</style>
+
+<section class="eco-sus" id="sustentabilidade" aria-labelledby="titulo-sus">
+  <div class="caixa">
+    <h2 id="titulo-sus">Sustentabilidade</h2>
+    <p>De 2017 a 2024, a coleta seletiva triada pela EcoAmparo transformou resíduos em renda e poupou recursos naturais.</p>
+
+    <div class="fluxo">
+      <div class="num"><strong>1.093,03 t</strong>recebidas e processadas</div>
+      <span class="seta" aria-hidden="true">→</span>
+      <div class="num dest"><strong>903,65 t</strong>recicladas e recuperadas (cerca de 83%)</div>
+    </div>
+
+    <h3>O que passou pela triagem</h3>
+    <ul class="barras">
+      <li><span>Papel</span><span class="trilho"><i style="--w:100%"></i></span><b>372,43 t</b></li>
+      <li><span>Plástico</span><span class="trilho"><i style="--w:56.8%"></i></span><b>211,36 t</b></li>
+      <li><span>Vidro</span><span class="trilho"><i style="--w:48.3%"></i></span><b>179,82 t</b></li>
+      <li><span>Ferro e metal</span><span class="trilho"><i style="--w:31.5%"></i></span><b>117,38 t</b></li>
+      <li><span>Sucata eletrônica</span><span class="trilho"><i style="--w:3.6%"></i></span><b>13,50 t</b></li>
+      <li><span>Alumínio</span><span class="trilho"><i style="--w:2.3%"></i></span><b>8,63 t</b></li>
+      <li class="rejeito"><span>Rejeito</span><span class="trilho"><i style="--w:50.9%"></i></span><b>189,38 t</b></li>
+    </ul>
+    <small>Também foram recebidos 0,34 m³ de óleo e 0,19 t de outros materiais.</small>
+
+    <h3>O que a natureza deixou de perder</h3>
+    <div class="grandes">
+      <div class="num"><strong>6.331,38</strong>árvores poupadas</div>
+      <div class="num"><strong>4.671.197,03</strong>kWh de energia</div>
+      <div class="num"><strong>11.109,05 m³</strong>de água</div>
+      <div class="num"><strong>142.916,48 t</strong>de CO₂</div>
+    </div>
+    <ul class="recursos">
+      <li><b>220,90 t</b>petróleo</li>
+      <li><b>136,68 t</b>areia</li>
+      <li><b>132,64 t</b>minério de ferro</li>
+      <li><b>74,28 t</b>carvão</li>
+      <li><b>46,38 t</b>calcário 17%</li>
+      <li><b>44,77 t</b>barrilha 22%</li>
+      <li><b>43,16 t</b>bauxita</li>
+      <li><b>14,14 t</b>feldspato 6%</li>
+    </ul>
+    <div class="economia">
+      <strong>R$ 2.222.350,53</strong> é o custo de transporte e disposição final associado a 47.933,62 m³ de aterro sanitário poupados.
+    </div>
+
+    <div class="conclusao">
+      <h2>Conclusão</h2>
+      <p>Além dos benefícios econômicos, a reciclagem traz ganhos ambientais e, principalmente, sociais:</p>
+      <ul class="beneficios">
+        <li>Menos pressão sobre os ecossistemas para extrair nova matéria-prima.</li>
+        <li>Menos gases do efeito estufa e menos impacto do descarte irregular.</li>
+        <li>Mais vida útil para os aterros sanitários.</li>
+        <li>Emprego e renda na coleta, transporte, triagem e venda, em especial para catadores de materiais recicláveis.</li>
+      </ul>
+
+      <h3>Alinhamento com os ODS da ONU</h3>
+      <ul class="ods">
+        <li><b>ODS 1</b>Erradicação da pobreza</li>
+        <li><b>ODS 8</b>Trabalho decente e crescimento econômico</li>
+        <li><b>ODS 12</b>Consumo e produção responsáveis</li>
+        <li><b>ODS 13</b>Ação contra a mudança global do clima</li>
+      </ul>
+
+      <p>A prática também se relaciona com outros ODS e cumpre as políticas de resíduos sólidos:</p>
+      <details>
+        <summary>Política Nacional de Resíduos Sólidos (PNRS)</summary>
+        <p>Instituída pela Lei Federal nº 12.305, de 2 de agosto de 2010, define a ordem de prioridade na gestão dos resíduos: não geração, redução, reutilização, reciclagem, tratamento e disposição final ambientalmente adequada.</p>
+      </details>
+      <details>
+        <summary>Política Estadual de Resíduos Sólidos de São Paulo (PERS)</summary>
+        <p>Instituída pela Lei Estadual nº 12.300, de 16 de março de 2006, define a gestão integrada e compartilhada como política de proteção à saúde pública e aos ecossistemas, de inclusão social e desenvolvimento. Seus princípios incluem padrões sustentáveis de produção e consumo, prevenção da poluição na fonte, poluidor-pagador e responsabilidade pós-consumo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const s = document.getElementById('sustentabilidade');
+  const barras = s.querySelector('.barras');
+  if (!('IntersectionObserver' in window)) return;
+  s.classList.add('animar');
+  new IntersectionObserver(([e], obs) => {
+    if (e.isIntersecting) { s.classList.add('visivel'); obs.disconnect(); }
+  }, { threshold: .3 }).observe(barras);
+})();
+</script>
