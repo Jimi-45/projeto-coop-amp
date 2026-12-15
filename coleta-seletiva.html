@@ -237,31 +237,41 @@
     height:100%;
     object-fit:cover
   }
-  /* ===== Beneficios ===== */
 
+  /* ===== Beneficios ===== */
   .beneficios {
-    box-sizing: border-box;
-    width: calc(100% - 32px);
-    max-width: 1170px;      /* ajuste para a largura das outras seções */
-    margin-inline: auto;
+    /* O alinhamento e a largura agora vêm da classe .container */
+    width: 100%;
   }
 
   /* ===== Gravuras (imagens) ===== */
   .gravura {
-    margin-top: 2rem;
-    border-radius: var(--raio);
+    width: 100%;
+    max-width: 500px;
+    margin: 28px auto;            /* centraliza */
+    background: #fff;
+    border-radius: 16px;
     overflow: hidden;
-    background: transparent;
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-    box-shadow: 0 10px 30px rgba(12,74,46,.14);
+    box-shadow: 0 10px 30px rgba(12, 74, 46, .10);
   }
-  .gravura img { 
-    width: 600px; 
-    max-width: 100%; 
-    height: auto; 
-    cursor: zoom-in; 
+
+  .gravura img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: opacity .2s;
+  }
+
+  .gravura img:hover { opacity: .9; }
+
+  .gravura figcaption {
+    padding: 12px 18px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--verde-escuro);
+    border-top: 4px solid var(--verde-destaque);
   }
 
   /* ===== Materiais recicláveis ===== */
@@ -752,19 +762,22 @@
       </div>
     </div>
   </section>
-  <section class="beneficios">
-    <div class="texto">
+ <!-- ===== Benefícios ===== -->
+  <section class="bloco beneficios">
+    <div class="container">
       <h2 class="titulo">Principais Benefícios.</h2>
-    </div>
-    <div class="passo-a-passo texto">
-      <strong>Ambiental:</strong> Reduz a extração de recursos naturais (como árvores, petróleo e minérios), economiza água e energia na fabricação de novos produtos e diminui o volume de lixo enviado aos aterros sanitários.
-    </div>
-    <div class="passo-a-passo texto">
-      <strong>Social e econômico:</strong> Gera trabalho e renda direta para milhares de catadores e trabalhadores de cooperativas de reciclagem, além de movimentar a economia circular.
+      
+      <div class="passo-a-passo texto">
+        <strong>Ambiental:</strong> Reduz a extração de recursos naturais (como árvores, petróleo e minérios), economiza água e energia na fabricação de novos produtos e diminui o volume de lixo enviado aos aterros sanitários.
+      </div>
+      
+      <div class="passo-a-passo texto">
+        <strong>Social e econômico:</strong> Gera trabalho e renda direta para milhares de catadores e trabalhadores de cooperativas de reciclagem, além de movimentar a economia circular.
+      </div>
     </div>
   </section>
 
-  <!-- ===== O que é reciclável ===== -->
+<!-- ===== O que é reciclável ===== -->
   <section class="bloco" id="reciclavel">
     <div class="container">
       <h2>O que é reciclável? (Lixo Seco)</h2>
@@ -776,17 +789,21 @@
         <li class="papel"><span aria-hidden="true">📰</span>Papel</li>
         <li class="metal"><span aria-hidden="true">🥫</span>Metal</li>
       </ul>
-
-      <div class="passo-a-passo texto">
-        Você não precisa separar os itens por tipo em casa: plástico, vidro, papel e metal podem ir juntos. O mais importante é <strong>passar uma água rápida</strong> para retirar o excesso de resíduos e <strong>embalar tudo em um saco plástico limpo</strong>.
-      </div>
-
-      <figure class="gravura">
-        <img src="img/reciclaveis.jpg" alt="Infográfico: o que é reciclável – plástico, vidro, papel e metal">
-        <figcaption>
-          Figura 2: O que é reciclável: Plástico, Vidro, Papel e Metal.
-        </figcaption>
+    </div>
+  </section>
+  <!-- ===== Passo-a-passo ===== -->
+  <section class="secao" id="o-que-e">
+    <div class="container dividida">
+      <figure class="figura">
+        <div class="moldura">
+          <img src="img/reciclaveis.jpg" alt="Infográfico: o que é reciclável – plástico, vidro, papel e metal">
+        </div>
+        <figcaption>Figura 3: O que é reciclável: Plástico, Vidro, Papel e Metal.</figcaption>
       </figure>
+      <div class="texto">
+        <h2 class="titulo">Passo-a-passo.</h2>
+        <p> Você não precisa separar os itens por tipo em casa: plástico, vidro, papel e metal podem ir juntos. O mais importante é <strong>passar uma água rápida</strong> para retirar o excesso de resíduos e <strong>embalar tudo em um saco plástico limpo</strong></p>
+      </div>
     </div>
   </section>
 
@@ -819,7 +836,7 @@
         <figure class="gravura">
           <img src="img/tag-laranja.jpg" alt="Quadro laranja: o que não é reciclável e deve continuar sendo enviado para a coleta convencional">
           <figcaption>
-            Figura 3: O que não é reciclável e deve continuar sendo enviado para coleta convencional.
+            Figura 4: O que não é reciclável e deve continuar sendo enviado para coleta convencional.
           </figcaption>
         </figure>
       </div>
@@ -903,7 +920,7 @@
         <figure class="gravura">
           <img src="img/Designer.png" alt="Banner Ponto Ecológico: descarte de pilhas, lâmpadas, pneus e eletroeletrônicos, com o logo da Prefeitura de Amparo">
           <figcaption>
-            Figura 4: Ponto Ecológico — Descarte de Pilhas, Lâmpadas, Pneus e Eletroeletrônicos.
+            Figura 5: Ponto Ecológico — Descarte de Pilhas, Lâmpadas, Pneus e Eletroeletrônicos.
           </figcaption>
         </figure>
       </div>
