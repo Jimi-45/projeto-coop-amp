@@ -80,7 +80,6 @@
       display: block;
     }
 
-
     .menu-btn {
       background: transparent;
       border: 1.5px solid rgba(244, 248, 241, 0.4);
@@ -110,7 +109,7 @@
       top: 100%;
       left: 0;
       width: 100%;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
     }
 
@@ -122,6 +121,7 @@
       color: var(--texto-claro);
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
       transition: color 0.2s;
     }
 
@@ -181,11 +181,11 @@
     /* ===== Conteúdo Principal e Cards ===== */
     main {
       max-width: 1100px;
-      margin: -2.5rem auto 3.5rem;
-      padding: 0 1.25rem;
+      margin: -2.5rem auto 3rem;
+      padding: 0 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
     .card {
@@ -315,42 +315,94 @@
 
     /* ===== Espaço Reservado para Imagens ===== */
     .espaco-imagem {
-      margin: 1.5rem 0 0.5rem;
-      border: 2px dashed rgba(21, 110, 69, 0.35);
-      background-color: #f8faf9;
-      border-radius: 12px;
-      padding: 2.25rem 1.25rem;
+      width: 100%;
+      max-width: 720px;
+      margin: 28px auto;            /* centraliza */
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(12, 74, 46, .10);
+    }
+
+    .espaco-imagem img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: opacity .2s;
+    }
+    .espaco-imagem img:hover { opacity: .9; }
+
+    .espaco-imagem figcaption {
+      padding: 12px 18px;
+      font-size: .9rem;
+      font-weight: 600;
       text-align: center;
-      color: var(--verde-medio);
-      display: flex;
+      color: var(--verde-escuro);
+      border-top: 4px solid var(--verde-destaque);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      min-height: 200px;
+      gap: 14px;
+      padding: 20px;
+      background: rgba(0, 0, 0, .88);
     }
 
-    .espaco-imagem span.icone-foto {
-      font-size: 2rem;
-    }
+    .lightbox.ativo { display: flex; animation: aparecer .25s ease; }
 
-    .espaco-imagem strong {
-      font-size: 1rem;
-      color: var(--verde-escuro);
-    }
-
-    .espaco-imagem small {
-      font-size: 0.85rem;
-      color: #64748b;
-      max-width: 420px;
-    }
-
-    /* Caso você substitua a div por uma tag <img>, ela já fica responsiva */
-    .espaco-imagem img {
-      width: 100%;
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      width: auto;
       height: auto;
-      border-radius: 10px;
-      display: block;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    }
+
+    .lightbox p {
+      margin: 0;
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .lightbox-fechar {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: #fff;
+      color: #0b4a2a;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .lightbox-fechar:hover { background: #8be000; transform: rotate(90deg); }
+
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }   
+
+    .espaco-imagem figcaption {
+      padding: 12px 18px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--verde-escuro);
+      border-top: 4px solid var(--verde-destaque);
     }
 
     /* ===== Botão Voltar ao Topo ===== */
@@ -375,8 +427,9 @@
       z-index: 999;
     }
 
-    .btn-topo.visivel {
-      display: flex;
+    .btn-topo:hover {
+      background-color: var(--verde-destaque-hover);
+      transform: translateY(-2px);
     }
 
     /* ===== Animação de entrada (só na abertura) ===== */
@@ -515,6 +568,10 @@
       .menu-btn {
         display: none;
       }
+      .menu.aberto { display: flex; }
+      .materiais { grid-template-columns: repeat(2, 1fr); }
+      .grade-especiais { grid-template-columns: repeat(2, 1fr); }
+      .ponto { grid-template-columns: 1fr; }
 
       nav ul {
         display: flex;
@@ -523,7 +580,7 @@
         padding: 0;
         border: none;
         box-shadow: none;
-        gap: 2rem;
+        gap: 1.75rem;
       }
 
       .card {
@@ -565,13 +622,18 @@
 </head>
 <body>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-fechar" id="lightboxFechar" aria-label="Fechar imagem">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxLegenda"></p>
+  </div>
+
   <!-- Cabeçalho -->
   <header>
     <div class="nav-container">
       <a class="logo" href="index.html" aria-label="EcoAmparo – página inicial">
         <img src="img/logo-ecoamparo.png" alt="Logo Cooperativa EcoAmparo" onerror="this.style.display='none'">
       </a>
-
       <button class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="menuLista">
         Menu
       </button>
@@ -758,26 +820,47 @@
     const menuLista = document.getElementById('menuLista');
     const btnTopo = document.getElementById('btnTopo');
 
-    // Menu no celular
-    const menuBtn = document.getElementById('menuBtn');
-    const menu = document.getElementById('menu');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxLegenda = document.getElementById('lightboxLegenda');
+    const btnFechar = document.getElementById('lightboxFechar');
 
-    menuBtn.addEventListener('click', () => {
-      const aberto = menu.classList.toggle('aberto');
-      menuBtn.setAttribute('aria-expanded', aberto);
-      menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
+    function abrirLightbox(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      const legenda = img.closest('figure')?.querySelector('figcaption');
+      lightboxLegenda.textContent = legenda ? legenda.textContent : '';
+      lightbox.classList.add('ativo');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharLightbox() {
+      lightbox.classList.remove('ativo');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.espaco-imagem img').forEach(img => {
+      img.addEventListener('click', () => abrirLightbox(img));
+    });
+
+    btnFechar.addEventListener('click', fecharLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) fecharLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') fecharLightbox();
+    });
+
+    // Abre e fecha o menu no celular
+    btnMenu.addEventListener('click', () => {
+      const estaAberto = menuLista.classList.toggle('aberto');
+      btnMenu.setAttribute('aria-expanded', estaAberto);
+      btnMenu.textContent = estaAberto ? 'Fechar' : 'Menu';
     });
 
     // Fecha o menu ao clicar em uma seção
-    document.querySelectorAll('#menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.remove('aberto');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = 'Menu';
-      });
-    });
-
-    // Fecha o menu ao clicar em um link
     document.querySelectorAll('#menuLista a').forEach(link => {
       link.addEventListener('click', () => {
         menuLista.classList.remove('aberto');
@@ -786,12 +869,12 @@
       });
     });
 
-    // Mostra botão de voltar ao topo ao rolar a página
+    // Mostra o botão de voltar ao topo ao rolar a página
     window.addEventListener('scroll', () => {
       if (window.scrollY > 300) {
-        btnTopo.classList.add('visivel');
+        btnTopo.style.display = 'flex';
       } else {
-        btnTopo.classList.remove('visivel');
+        btnTopo.style.display = 'none';
       }
     });
 
