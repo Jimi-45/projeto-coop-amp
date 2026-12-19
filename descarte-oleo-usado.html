@@ -613,7 +613,7 @@
           <li><a href="#nao-fazer">O que NÃO fazer</a></li>
           <li><a href="#consequencias">Consequências</a></li>
           <li><a href="#como-fazer">Como descartar</a></li>
-          <li><a href="index.html">Voltar</a></li>
+          <li><a href="index.html" id="btnVoltar">Voltar</a></li>
         </ul>
       </nav>
     </div>
@@ -812,6 +812,19 @@
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') fecharLightbox();
+    });
+
+    // Botão voltar no menu (ignora âncoras internas da mesma página)
+    document.getElementById('btnVoltar').addEventListener('click', function(e) {
+      e.preventDefault();
+
+      // Verifica se existe uma página anterior registrada
+      if (document.referrer) {
+        window.location.href = document.referrer;
+      } else {
+        // Se abriu direto numa nova aba, vai para a página inicial
+        window.location.href = 'index.html';
+      }
     });
 
     // Abre e fecha o menu no celular
