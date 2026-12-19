@@ -305,20 +305,66 @@
     border-left: 6px solid var(--verde-destaque);
   }
 
-  /* ===== Dica do óleo ===== */
-  .dica {
-    background: var(--verde-medio);
-    color: var(--texto-claro);
-    border-radius: var(--raio);
-    padding: clamp(1.5rem, 4vw, 2.4rem);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.4rem;
-    align-items: center;
+  /* ===== Saiba mais ===== */
+  .banner-descarte {
+    background-color: var(--verde-escuro);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 960px;
+    margin: 24px auto;
+    margin-bottom: 80px;
+    font-family: sans-serif;
   }
-  .dica .icone { font-size: 3rem; line-height: 1; }
-  .dica h3 { font-size: 1.3rem; margin-bottom: .4rem; }
-  .dica strong { color: var(--verde-destaque); }
+
+  .banner-descarte-icone {
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.12);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .banner-descarte-conteudo h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .banner-descarte-conteudo p {
+    margin: 0 0 16px 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #E2F1E8;
+  }
+
+  .banner-descarte-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-saiba-mais {
+    display: inline-block;
+    background-color: var(--verde-destaque);
+    color: var(--verde-escuro);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  .btn-saiba-mais:hover {
+    background-color: var(--verde-destaque-hover);
+    transform: translateY(-1px);
+  }
 
   /* ===== Não reciclável ===== */
   .nao-recicla {
@@ -656,9 +702,17 @@
     .inversa figure{order:1}
   }
 
-  @media (max-width: 520px) {
-    .dica { grid-template-columns: 1fr; }
-    .grade-especiais { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .banner-descarte {
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .btn-saiba-mais {
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
   }
 
   @media (max-width: 860px) {
@@ -791,6 +845,7 @@
       </ul>
     </div>
   </section>
+
   <!-- ===== Passo-a-passo ===== -->
   <section class="secao" id="o-que-e">
     <div class="container dividida">
@@ -807,15 +862,29 @@
     </div>
   </section>
 
-  <!-- ===== Dica extra: óleo ===== -->
-  <section class="bloco" style="padding-top: 0;">
-    <div class="container">
-      <div class="dica">
-        <div class="icone" aria-hidden="true">🛢️</div>
-        <div>
-          <h3>Dica extra: óleo de cozinha usado</h3>
-          <p>O óleo de cozinha usado também é reciclável! <strong>Nunca jogue no ralo ou no solo.</strong> Após esfriar, armazene o óleo em uma garrafa PET bem fechada para enviá-lo junto com os recicláveis.</p>
-        </div>
+  <!-- ===== Saiba mais ===== -->
+  <section class="banner-descarte">
+    <div class="banner-descarte-icone" aria-hidden="true">
+      <!-- Ícone SVG de gota de óleo -->
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://w3.org">
+        <path d="M12 2.69L17.66 8.35C20.78 11.47 20.78 16.53 17.66 19.65C14.54 22.77 9.46 22.77 6.34 19.65C3.22 16.53 3.22 11.47 6.34 8.35L12 2.69Z" fill="#FACC15"/>
+        <path d="M9.5 16.5C8.5 15.5 8 14 8.3 12.5" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="banner-descarte-conteudo">
+      <h3>Descarte especial: óleo de cozinha, pilhas e eletrônicos</h3>
+      <p>
+        Esses materiais não vão no lixo comum. Veja como armazenar corretamente e onde entregar cada tipo de resíduo:
+      </p>
+
+      <div class="banner-descarte-acoes">
+        <a href="descarte-oleo-usado.html" class="btn-saiba-mais">
+          Saiba mais: Óleo de cozinha &rarr;
+        </a>
+        <a href="lixo-eletronico-baterias.html" class="btn-saiba-mais">
+          Saiba mais: Baterias e eletrônicos &rarr;
+        </a>
       </div>
     </div>
   </section>

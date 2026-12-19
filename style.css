@@ -765,6 +765,11 @@ header {
     background: var(--verde-destaque);
 }
 
+.icone-oleo {
+  filter: hue-rotate(175deg) saturate(250%) brightness(115%);
+  display: inline-block;
+}
+
 .saiba-mais__intro {
     text-align: center;
     margin: 1rem 0 2.2rem;
