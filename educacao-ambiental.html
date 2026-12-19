@@ -290,7 +290,7 @@ figcaption{
 }
 
 /* Mantém o espaçamento consistente entre seções mesmo com o lightbox no meio */
-.secao {
+.secao-a, .secao-escura {
   padding: 24px 0;
 }
 
@@ -560,36 +560,50 @@ figcaption{
 }
 
 /* 9. 5 Rs, atitudes e chamada final */
+.bloco-card {
+  background-color: white;
+}
 .rs{
   display:flex;
   flex-wrap:wrap;
   gap:16px;
-  margin-top:28px
+  margin-top:28px;
 }
-.r{
-  flex:1 1 180px;
-  text-align:center;
-  padding:22px 16px;
-  border:1px solid rgba(156,230,42,.35);
-  border-radius:var(--raio);
-  background:rgba(255,255,255,.08);
-  transition: background .25s, transform .25s;
+.r {
+  flex: 1 1 180px;
+  text-align: center;
+  padding: 22px 16px;
+  border: 1px solid rgba(15, 76, 42, 0.2);
+  border-radius: var(--raio);
+  background: var(--fundo-claro, #f4f7f4);  transition: background .25s, transform .25s;
+  background-color: var(--fundo-menu);
 }
 
 .r:hover {
-  background: rgba(156,230,42,.16);
+  background: rgba(156, 230, 42, 0.16);
   transform: translateY(-4px);
 }
 
-.r h3{
-  color:#fff
+.r h3,
+.r p {
+  color: #ffffff;
+  transition: color .25s;
 }
-.letra{
-  font-size:2.6rem;
-  font-weight:800;
-  line-height:1;
-  color:var(--verde-destaque);
-  margin-bottom:8px
+
+.r:hover h3,
+.r:hover p {
+  color: var(--verde-escuro);
+}
+
+.letra {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--verde-destaque); /* garante leitura no fundo claro */
+  margin-bottom: 8px;
+}
+.letra:hover{
+  color: #0b4a2a;
 }
 .item+.item{
   margin-top:14px
@@ -1146,7 +1160,7 @@ body {
     </section>
 
     <!-- Importância e lixo -->
-    <section class="secao" id="meio-ambiente">
+    <section class="secao-a" id="meio-ambiente">
       <div class="container bloco-card branca">
         <div class="dividida inversa">
           
@@ -1207,8 +1221,8 @@ body {
     </div>
 
     <!-- 5 Rs -->
-    <section class="secao escura" id="o-que-fazer">
-      <div class="container bloco-card escura">
+    <section class="secao" id="o-que-fazer">
+      <div class="container bloco-card">
         <h2 class="titulo">O que podemos fazer para contribuir?</h2>
         <p style="max-width:70ch">A mudança começa dentro de casa e nas nossas atitudes diárias. Confira práticas simples que você pode adotar hoje mesmo. Comece aplicando os 5 Rs da Sustentabilidade:</p>
         <div class="rs">
