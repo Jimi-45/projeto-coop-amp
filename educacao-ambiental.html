@@ -204,8 +204,11 @@ a {color: inherit;
 }
 
 /* 5. Padrões de seção */
-.secao{
-  padding:var(--espaco) 0
+.secao {
+  padding: calc(var(--espaco) * 0.6) 0; /* Reduz o espaçamento vertical geral */
+}
+.secao + .secao {
+  padding-top: 20px;
 }
 .branca{
   background:#fff
@@ -231,27 +234,38 @@ a {color: inherit;
 .escura .titulo{
   color:#fff
 }
-.dividida{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(28px,5vw,56px);
-  align-items:center;
+.dividida {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
   margin-bottom: 50px;
 }
-.destaque-conceito{
-  background:#fff;
-  border-left:6px solid var(--verde-destaque);
-  border-radius:0 var(--raio) var(--raio) 0;
-  padding:20px 24px;
-  margin-bottom:20px;
-  font-weight:600;
-  color:var(--verde-escuro);
-  box-shadow:var(--sombra)
+.dividida:last-child {
+  margin-bottom: 0;
 }
-figure img{
-  width:100%;
-  border-radius:var(--raio);
-  box-shadow:var(--sombra)
+.destaque-conceito {
+  background: #fff;
+  border-left: 6px solid var(--verde-destaque);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: var(--verde-escuro);
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+figure img {
+  width: 100%;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.figura img:hover,
+.destaque-conceito:hover,
+.pilares-imagem-wrapper img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(12, 74, 46, 0.16);
 }
 figcaption{
   margin-top:10px;
@@ -268,6 +282,18 @@ figcaption{
   object-fit:cover
 }
 /* Empilhamento das duas figuras na coluna */
+/* Card grande que envolve o conteúdo dentro do container */
+.bloco-card {
+  border-radius: var(--raio);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: var(--sombra);
+}
+
+/* Mantém o espaçamento consistente entre seções mesmo com o lightbox no meio */
+.secao {
+  padding: 24px 0;
+}
+
 .figuras-duplas {
   display: flex;
   flex-direction: column;
@@ -489,28 +515,34 @@ figcaption{
 .c-cinza{
   background:#5b6270
 }
-.rejeitos{
-  background:var(--verde-medio);
-  color:#fff;
-  border-radius:var(--raio);
-  padding:clamp(20px,4vw,36px)
+.rejeitos {
+  background: #ffffff;
+  color: var(--texto-escuro);
+  border-radius: var(--raio);
+  padding: clamp(20px, 4vw, 36px);
+  box-shadow: var(--sombra); /* Opcional: dá um leve destaque ao bloco branco */
 }
-.rejeitos h3{
-  color:#fff
+.rejeitos h3 {
+  color: var(--laranja); /* Estava #fff e ficava invisível no fundo branco */
+  margin-bottom: 12px;
 }
-.rejeitos>p{
-  max-width:70ch;
-  margin-bottom:22px
+
+.rejeitos > p {
+  max-width: 70ch;
+  margin-bottom: 22px;
 }
-.rej-item{
-  background:rgba(255,255,255,.1);
-  border-left:4px solid var(--verde-destaque);
-  border-radius:10px;
-  padding:16px 18px
+
+.rej-item {
+  background: var(--laranja-claro); /* Fundo laranja suave igual à 2ª imagem */
+  border-left: 5px solid var(--laranja);
+  border-radius: 10px;
+  padding: 18px 20px;
 }
-.rej-item strong{
-  display:block;
-  color:var(--verde-destaque)
+
+.rej-item strong {
+  display: block;
+  color: var(--laranja);
+  margin-bottom: 6px;
 }
 .dica{
   margin-top:var(--gap);
@@ -520,7 +552,7 @@ figcaption{
   padding:22px
 }
 .cards{
-  margin:36px 0 24px
+  margin:36px 0 24px;
 }
 .fecho{
   font-weight:700;
@@ -867,6 +899,7 @@ body {
         </figure>
       </div>
     </section>
+    <!-- Pilares da sustentabilidade -->
     <section class="secao">
       <div class="container">
           <!-- Coluna da Esquerda: Imagem com legenda -->
@@ -1113,8 +1146,8 @@ body {
     </section>
 
     <!-- Importância e lixo -->
-    <section class="secao branca" id="meio-ambiente">
-      <div class="container">
+    <section class="secao" id="meio-ambiente">
+      <div class="container bloco-card branca">
         <div class="dividida inversa">
           
           <!-- COLUNA COM AS DUAS FIGURAS EMPILHADAS -->
@@ -1175,7 +1208,7 @@ body {
 
     <!-- 5 Rs -->
     <section class="secao escura" id="o-que-fazer">
-      <div class="container">
+      <div class="container bloco-card escura">
         <h2 class="titulo">O que podemos fazer para contribuir?</h2>
         <p style="max-width:70ch">A mudança começa dentro de casa e nas nossas atitudes diárias. Confira práticas simples que você pode adotar hoje mesmo. Comece aplicando os 5 Rs da Sustentabilidade:</p>
         <div class="rs">
