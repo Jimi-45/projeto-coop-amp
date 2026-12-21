@@ -216,13 +216,23 @@
     margin-bottom:20px;
     font-weight:600;
     color:var(--verde-escuro);
-    box-shadow:var(--sombra)
+    box-shadow:var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   figure img{
     width:100%;
     border-radius:var(--raio);
-    box-shadow:var(--sombra)
+    box-shadow:var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
+
+  .figura img:hover,
+  .destaque-conceito:hover,
+  .pilares-imagem-wrapper img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px rgba(12, 74, 46, 0.16);
+  }
+
   figcaption{
     margin-top:10px;
     font-size:.88rem;
@@ -290,12 +300,19 @@
     font-weight: 700;
     color: var(--verde-escuro);
     border-bottom: 5px solid var(--cor);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
   }
   .materiais li span { display: block; font-size: 2rem; line-height: 1.3; }
   .materiais .plastico { --cor: #d6362b; }
   .materiais .vidro    { --cor: #2f9e44; }
   .materiais .papel    { --cor: #2f6fd6; }
   .materiais .metal    { --cor: #e8b90a; }
+
+  .materiais li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(12, 74, 46, 0.14);
+}
+
 
   .passo-a-passo {
     margin-top: 1.4rem;
@@ -874,7 +891,7 @@
         <div class="moldura">
           <img src="img/reciclaveis.jpg" alt="Infográfico: o que é reciclável – plástico, vidro, papel e metal">
         </div>
-        <figcaption>Figura 3: O que é reciclável: Plástico, Vidro, Papel e Metal.</figcaption>
+        <figcaption>Figura 4: O que é reciclável: Plástico, Vidro, Papel e Metal.</figcaption>
       </figure>
       <div class="texto">
         <h2 class="titulo">Passo-a-passo</h2>
@@ -927,20 +944,29 @@
         <figure class="gravura">
           <img src="img/tag-laranja.jpg" alt="Quadro laranja: o que não é reciclável e deve continuar sendo enviado para a coleta convencional">
           <figcaption>
-            Figura 4: O que não é reciclável e deve continuar sendo enviado para coleta convencional.
+            Figura 5: O que não é reciclável e deve continuar sendo enviado para coleta convencional.
           </figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ===== Como e quando colocar ===== -->
-  <section class="bloco" style="padding-top: 0;">
-    <div class="container">
-      <h2>Como e quando colocar para coleta?</h2>
-      <div class="aviso-dia texto">
-        <div class="icone" aria-hidden="true">🗓️</div>
-        <p>Acompanhe o cronograma da coleta seletiva do seu município e coloque o resíduo seco (reciclável) mais a garrafa PET com óleo de cozinha usado na calçada <strong>apenas no dia e horário da coleta do seu bairro</strong>.</p>
+    <!-- ===== Horários ===== -->
+  <section class="banner-descarte">
+    <div class="banner-descarte-icone" aria-hidden="true">
+      <div class="icone" aria-hidden="true">🗓️</div>
+    </div>
+
+    <div class="banner-descarte-conteudo">
+      <h3>Como e quando colocar para coleta?</h3>
+      <p>
+        Acompanhe o cronograma da coleta seletiva do seu município e coloque o resíduo seco (reciclável) mais a garrafa PET com óleo de cozinha usado na calçada <strong>apenas no dia e horário da coleta do seu bairro</strong>
+      </p>
+
+      <div class="banner-descarte-acoes">
+        <a href="#" class="btn-saiba-mais">
+          Veja os Horários &rarr;
+        </a>
       </div>
     </div>
   </section>
@@ -1011,7 +1037,7 @@
         <figure class="gravura">
           <img src="img/Designer.png" alt="Banner Ponto Ecológico: descarte de pilhas, lâmpadas, pneus e eletroeletrônicos, com o logo da Prefeitura de Amparo">
           <figcaption>
-            Figura 5: Ponto Ecológico — Descarte de Pilhas, Lâmpadas, Pneus e Eletroeletrônicos.
+            Figura 6: Ponto Ecológico — Descarte de Pilhas, Lâmpadas, Pneus e Eletroeletrônicos.
           </figcaption>
         </figure>
       </div>
