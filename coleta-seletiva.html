@@ -410,21 +410,13 @@
   }
   .lista-x small { display: block; color: #6b4a1f; font-size: .95rem; }
 
-  /* ===== Calendário da coleta ===== */
-  .aviso-dia {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    background: #fff;
-    border-radius: var(--raio);
-    padding: 1.4rem 1.6rem;
-    margin-top: 1.2rem;
-    box-shadow: 0 6px 18px rgba(12,74,46,.08);
-  }
-  .aviso-dia .icone { font-size: 2rem; line-height: 1; }
-
   /* ===== Resíduos especiais ===== */
-  .especiais { background: var(--verde-escuro); color: var(--texto-claro); }
+  .especiais {
+    background: var(--verde-escuro);
+    color: var(--texto-claro);
+    border-radius: var(--raio);
+    padding: clamp(1.4rem, 4vw, 2.2rem);
+  }
   .especiais h2 { color: #fff; }
   .especiais .atencao { color: var(--verde-destaque); font-weight: 800; }
   .grade-especiais {
@@ -702,7 +694,7 @@
     .menu {
       display: none;
       position: absolute;
-      top: 72px;
+      top: 100%; /* cola no fim do header, qualquer que seja a altura */
       left: 0;
       right: 0;
       flex-direction: column;
@@ -710,34 +702,46 @@
       padding: .6rem 4% 1.2rem;
     }
     .menu.aberto { display: flex; }
-    .materiais { grid-template-columns: repeat(2, 1fr); }
-    .grade-especiais { grid-template-columns: repeat(2, 1fr); }
-    .ponto { grid-template-columns: 1fr; }
-  }
-  @media (max-width:800px){
-    .dividida{grid-template-columns:minmax(0,1fr)}
-    .inversa figure{order:1}
-  }
 
-  @media (max-width: 600px) {
     .banner-descarte {
-      flex-direction: column;
-      padding: 20px;
-    }
-
-    .btn-saiba-mais {
-      width: 100%;
-      text-align: center;
       box-sizing: border-box;
+      width: calc(100% - 32px); /* 16px de cada lado, como os cards */
+      margin: 40px auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 28px;
+      border-radius: 12px;
     }
-  }
+    .banner-descarte,
+    .banner-descarte * { font-family: "Plus Jakarta Sans", sans-serif; }
+    .banner-descarte h3 { font-size: 1.3rem; line-height: 1.3; }
+    .banner-descarte p { font-size: 1rem; line-height: 1.6; }
 
-  @media (max-width: 860px) {
+  .btn-saiba-mais {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;   /* não estica no tablet */
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: .9rem;
+    text-align: center;
+  }
+    .materiais,
+    .grade-especiais { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ponto { grid-template-columns: 1fr; }
+
     .rodape__container { grid-template-columns: 1fr 1fr; }
     .rodape__marca { grid-column: 1 / -1; }
   }
 
   @media (max-width: 800px) {
+    .dividida { grid-template-columns: minmax(0, 1fr); }
+    .inversa figure { order: 1; }
+
     .rodape { padding-top: 50px; }
     .rodape__container {
       grid-template-columns: 1fr;
@@ -753,13 +757,25 @@
     }
     .rodape__marca p { margin: 0 auto; }
     .rodape h4::after { left: 50%; transform: translateX(-50%); }
-    .rodape__contato li { justify-content: center; }
+    .rodape__contato li,
     .rodape__redes { justify-content: center; }
     .rodape ul a:hover { padding-left: 0; }
   }
 
+  @media (max-width: 600px) {
+    .btn-saiba-mais {
+      max-width: none;
+      min-height: 44px;
+    }
+    .banner-descarte { padding: 20px; }
+  }
+
   @media (max-width: 520px) {
-    .rodape__container { grid-template-columns: 1fr; }
+    .grade-especiais { grid-template-columns: 1fr; }
+    .grade-especiais li {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
   }
 </style>
 </head>
@@ -972,34 +988,36 @@
   </section>
 
   <!-- ===== Resíduos especiais ===== -->
-  <section class="bloco especiais">
+  <section class="bloco" style="padding-top: 0;">
     <div class="container">
-      <h2>Resíduos especiais e logística reversa (Lei nº 12.305/10)</h2>
-      <p class="texto"><span class="atencao">Atenção:</span> de acordo com a Política Nacional de Resíduos Sólidos (Lei nº 12.305/10), alguns materiais contêm substâncias contaminantes e não devem ser misturados ao lixo comum nem aos recicláveis. Eles precisam ser separados e devolvidos corretamente:</p>
+      <div class="especiais">
+        <h2>Resíduos especiais e logística reversa (Lei nº 12.305/10)</h2>
+        <p class="texto"><span class="atencao">Atenção:</span> de acordo com a Política Nacional de Resíduos Sólidos (Lei nº 12.305/10), alguns materiais contêm substâncias contaminantes e não devem ser misturados ao lixo comum nem aos recicláveis. Eles precisam ser separados e devolvidos corretamente:</p>
 
-      <ul class="grade-especiais">
-        <li><span aria-hidden="true">🌱</span> Agrotóxicos</li>
-        <li><span aria-hidden="true">🛢️</span> Óleos lubrificantes</li>
-        <li><span aria-hidden="true">💡</span> Lâmpadas fluorescentes</li>
-        <li><span aria-hidden="true">📺</span> Produtos eletroeletrônicos</li>
-        <li><span aria-hidden="true">🔋</span> Pilhas e baterias</li>
-        <li><span aria-hidden="true">🛞</span> Pneus</li>
-      </ul>
+        <ul class="grade-especiais">
+          <li><span aria-hidden="true">🌱</span> Agrotóxicos</li>
+          <li><span aria-hidden="true">🛢️</span> Óleos lubrificantes</li>
+          <li><span aria-hidden="true">💡</span> Lâmpadas fluorescentes</li>
+          <li><span aria-hidden="true">📺</span> Produtos eletroeletrônicos</li>
+          <li><span aria-hidden="true">🔋</span> Pilhas e baterias</li>
+          <li><span aria-hidden="true">🛞</span> Pneus</li>
+        </ul>
 
-      <h3>Como devolver cada tipo de resíduo</h3>
+        <h3>Como devolver cada tipo de resíduo</h3>
 
-      <details class="devolver">
-        <summary>Lâmpadas fluorescentes</summary>
-        <div class="conteudo">As lâmpadas queimadas devem ser devolvidas nos pontos de venda, conforme a Lei nº 12.305/10 (leve o cupom de compra para comprovar o local de venda), ou entregues em nosso Ponto Ecológico.</div>
-      </details>
-      <details class="devolver">
-        <summary>Agrotóxicos</summary>
-        <div class="conteudo">Após a tríplice lavagem, as embalagens devem ser devolvidas nos pontos de venda ou entregues no Dia Nacional do Campo Limpo (18 de agosto).</div>
-      </details>
-      <details class="devolver">
-        <summary>Óleos lubrificantes</summary>
-        <div class="conteudo">As embalagens devem ser devolvidas nos pontos de venda mediante apresentação do cupom de compra.</div>
-      </details>
+        <details class="devolver">
+          <summary>Lâmpadas fluorescentes</summary>
+          <div class="conteudo">As lâmpadas queimadas devem ser devolvidas nos pontos de venda, conforme a Lei nº 12.305/10 (leve o cupom de compra para comprovar o local de venda), ou entregues em nosso Ponto Ecológico.</div>
+        </details>
+        <details class="devolver">
+          <summary>Agrotóxicos</summary>
+          <div class="conteudo">Após a tríplice lavagem, as embalagens devem ser devolvidas nos pontos de venda ou entregues no Dia Nacional do Campo Limpo (18 de agosto).</div>
+        </details>
+        <details class="devolver">
+          <summary>Óleos lubrificantes</summary>
+          <div class="conteudo">As embalagens devem ser devolvidas nos pontos de venda mediante apresentação do cupom de compra.</div>
+        </details>
+      </div>
     </div>
   </section>
 
