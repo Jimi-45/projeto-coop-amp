@@ -220,12 +220,14 @@ img.addEventListener('load', mostrar);
 img.addEventListener('error', esconder);
 });
 
-// Mostra o botão de voltar ao topo ao rolar a página
+// Botão Voltar ao Topo
+const btnTopo = document.getElementById('btnTopo');
+
 window.addEventListener('scroll', () => {
     if (window.scrollY > 300) {
-    btnTopo.style.display = 'flex';
+    btnTopo.classList.add('visivel');
     } else {
-    btnTopo.style.display = 'none';
+    btnTopo.classList.remove('visivel');
     }
 });
 

@@ -1071,32 +1071,57 @@ header {
     transform: scale(1.08);
 }
 
-/* ===== Botão Voltar ao Topo ===== */
-.btn-topo {
+/* ===== Botões flutuantes ===== */
+.botoes-flutuantes {
     position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
-    background-color: var(--verde-destaque);
-    color: var(--verde-escuro);
-    border: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    font-weight: 800;
-    font-size: 1.2rem;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s, transform 0.2s;
-    z-index: 999;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza os dois perfeitamente no eixo vertical */
+    gap: 12px; /* Espaço exato entre eles */
+    z-index: 1000;
 }
 
-.btn-topo:hover {
-    background-color: var(--verde-destaque-hover);
-    transform: translateY(-2px);
+.whatsapp-flutuante {
+    width: 52px;
+    height: 52px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
+
+.whatsapp-flutuante:hover {
+    transform: scale(1.08);
+    background-color: #20ba5a;
+}
+
+/* ===== Botão Voltar ao Topo ===== */
+.btn-topo {
+    right: 1rem;
+    bottom: 1rem;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: var(--verde-destaque);
+    color: var(--verde-escuro);
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s, transform .25s, visibility .25s, background-color .2s;
+    z-index: 60;
+}
+.btn-topo.visivel { opacity: 1; visibility: visible; transform: none; }
+.btn-topo:hover { background: var(--verde-destaque-hover); }
 
 /* ===== FOOTER ===== */
 .rodape {
@@ -1348,6 +1373,20 @@ header {
 
 @media (prefers-reduced-motion: reduce) {
     .parceiro-card { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 768px) {
+  .botoes-flutuantes {
+    bottom: 16px;
+    right: 16px;
+    gap: 10px;
+  }
+
+  .whatsapp-flutuante,
+  #btnVoltar {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 @media (max-width: 860px) {
