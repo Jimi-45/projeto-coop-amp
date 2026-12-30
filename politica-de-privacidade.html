@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Junte-se a Nós | EcoAmparo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <style>
+      :root {
+        --verde-escuro: #0c4a2e;
+        --verde-medio: #156e45;
+        --verde-destaque: #9ce62a;
+        --verde-destaque-hover: #86cc1e;
+        --texto-claro: #f4f8f1;
+        --texto-escuro: #1e293b;
+        --fundo-menu: #0c4a2e;
+        --fundo-claro: #f6f3ea;
+        --laranja: #e8710a;
+        --laranja-claro: #fff1e0;
+        --raio: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--texto-escuro);
+        background: var(--fundo-claro);
+        line-height: 1.7;
+        font-size: 1.05rem;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--verde-destaque);
+        outline-offset: 3px;
+      }
+
+      .container-header {
+        width: min(1240px, 95%);
+        margin-inline: auto;
+      }
+      .texto {
+        max-width: 68ch;
+      }
+
+      /* ===== Cabeçalho / menu ===== */
+      .topo {
+        background: var(--fundo-menu);
+        color: var(--texto-claro);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .topo .container-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 72px;
+      }
+
+      .logo {
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+      }
+      .logo {
+        background: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo img {
+        height: 65px;
+        display: block;
+      }
+
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        list-style: none;
+      }
+      .menu a {
+        display: block;
+        white-space: nowrap; /* Impede que o texto quebre em duas linhas */
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.97rem;
+        transition:
+          background 0.2s,
+          color 0.2s;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      .menu a:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .menu a[aria-current="page"] {
+        background: var(--verde-destaque);
+        color: var(--verde-escuro);
+      }
+      .menu-logo {
+        display: none;
+        background: none;
+        border: 2px solid var(--texto-claro);
+        color: var(--texto-claro);
+        border-radius: 10px;
+        padding: 0.4rem 0.7rem;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* Hero */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--verde-escuro),
+          var(--verde-medio)
+        );
+        color: var(--texto-claro);
+        padding: 72px 24px 96px;
+      }
+
+      .hero-in {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size:clamp(2rem, 5vw, 3.2rem);
+        font-weight:800;
+        line-height: 1.12;
+        max-width: 18ch;
+      }
+
+      .hero h1 span {
+        color: var(--verde-destaque);
+      }
+
+      .hero p {
+        margin-top: 20px;
+        max-width: 62ch;
+        font-size: 1.08rem;
+        opacity: .92;
+      }
+
+      .btn {
+        display: inline-block;
+        background: var(--verde-destaque);
+        color: var(--verde-escuro);
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 1rem;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 999px;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn:hover {
+        background: var(--verde-destaque-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+      .hero .btn {
+        margin-top: 18px;
+      }
+
+      .secao {
+        padding: 80px 24px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .titulo {
+        text-align: center;
+        font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+        font-weight: 800;
+        color: var(--verde-escuro);
+        margin-bottom: 14px;
+        line-height: 1.25;
+      }
+      .subtitulo {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 48px;
+        font-size: 1.05rem;
+      }
+      .titulo::after {
+        content: "";
+        display: block;
+        width: 64px;
+        height: 5px;
+        border-radius: 5px;
+        background: var(--verde-destaque);
+        margin: 14px auto 0;
+      }
+
+      /* ===== PÁGINA POLÍTICA DE PRIVACIDADE ===== */
+      .privacidade__topo {
+        background: var(--verde-escuro);
+        color: var(--texto-claro);
+        padding: 64px 0 56px;
+        border-bottom: 4px solid var(--verde-destaque);
+      }
+
+      .privacidade__tag {
+        display: inline-block;
+        background: rgba(156, 230, 42, 0.16);
+        color: var(--verde-destaque);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+
+      .privacidade__topo h1 {
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+
+      .privacidade__atualizacao {
+        font-size: 0.92rem;
+        color: rgba(244, 248, 241, 0.78);
+      }
+
+      /* Área de conteúdo */
+      .privacidade__conteudo {
+        padding: 48px 0 80px;
+      }
+
+      .privacidade__cartao {
+        background: #ffffff;
+        border-radius: var(--raio);
+        padding: clamp(24px, 5vw, 52px);
+        box-shadow: 0 10px 30px rgba(12, 74, 46, 0.07);
+        border: 1px solid rgba(12, 74, 46, 0.08);
+        max-width: 900px;
+        margin-inline: auto;
+      }
+
+      .privacidade__intro {
+        font-size: 1.1rem;
+        padding-bottom: 28px;
+        margin-bottom: 32px;
+        border-bottom: 1px solid rgba(30, 41, 59, 0.12);
+      }
+
+      .privacidade__bloco {
+        margin-bottom: 34px;
+      }
+
+      .privacidade__bloco h2 {
+        color: var(--verde-escuro);
+        font-size: 1.35rem;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .privacidade__bloco h2::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 22px;
+        background: var(--verde-destaque);
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+
+      .privacidade__bloco p {
+        margin-bottom: 14px;
+      }
+
+      .privacidade__lista {
+        list-style: none;
+        margin: 14px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 68ch;
+      }
+
+      .privacidade__lista li {
+        position: relative;
+        padding-left: 22px;
+      }
+
+      .privacidade__lista li::before {
+        content: "•";
+        position: absolute;
+        left: 4px;
+        top: -1px;
+        color: var(--verde-medio);
+        font-weight: 800;
+        font-size: 1.3rem;
+      }
+
+      /* Caixa de destaque para contato */
+      .privacidade__contato-box {
+        margin-top: 40px;
+        background: var(--fundo-claro);
+        border-left: 5px solid var(--verde-medio);
+        border-radius: calc(var(--raio) - 4px);
+        padding: 24px 28px;
+      }
+
+      .privacidade__contato-box h3 {
+        color: var(--verde-escuro);
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+
+      .privacidade__email {
+        margin-top: 12px;
+        font-weight: 600;
+      }
+
+      .privacidade__email a {
+        color: var(--verde-medio);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        transition: color 0.2s ease;
+      }
+
+      .privacidade__email a:hover {
+        color: var(--verde-escuro);
+      }
+
+      /* ===== Botões flutuantes ===== */
+      .botoes-flutuantes {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centraliza os dois perfeitamente no eixo vertical */
+        gap: 12px; /* Espaço exato entre eles */
+        z-index: 1000;
+      }
+
+      .whatsapp-flutuante {
+        width: 52px;
+        height: 52px;
+        background-color: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .whatsapp-flutuante:hover {
+        transform: scale(1.08);
+        background-color: #20ba5a;
+      }
+
+      /* ===== Botão Voltar ao Topo ===== */
+      .btn-topo {
+        right: 1rem;
+        bottom: 1rem;
+        width: 46px;
+        height: 46px;
+        border: none;
+        border-radius: 50%;
+        background: var(--verde-destaque);
+        color: var(--verde-escuro);
+        font-size: 1.3rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity .25s, transform .25s, visibility .25s, background-color .2s;
+        z-index: 60;
+      }
+      .btn-topo.visivel { opacity: 1; visibility: visible; transform: none; }
+      .btn-topo:hover { background: var(--verde-destaque-hover); }
+
+      /* ===== Animação de entrada (só na abertura) ===== */
+
+      @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+      .hero .hero-in > * { animation: entrar .7s ease both; }
+      .hero .hero-in > *:nth-child(2) { animation-delay: .12s; }
+      .hero .hero-in > *:nth-child(3) { animation-delay: .24s; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      }
+
+
+      /* ===== FOOTER ===== */
+      .rodape {
+          background: var(--verde-escuro);
+          color: var(--texto-claro);
+          padding: 70px 20px 0;
+          border-top: 5px solid var(--verde-destaque);
+      }
+
+      .rodape__container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.2fr;
+        gap: 40px;
+      }
+
+      .rodape__marca img {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        display: block;
+        padding: 8px 12px;
+        background: #fff;
+        border-radius: 8px;
+        margin-bottom: 16px;
+      }
+
+      .rodape__marca p {
+        line-height: 1.7;
+        color: rgba(241, 245, 249, 0.8);
+        max-width: 340px;
+      }
+
+      .rodape h4 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .rodape h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 36px;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--verde-destaque);
+      }
+
+      .rodape ul {
+        list-style: none;
+      }
+      .rodape li {
+        margin-bottom: 11px;
+      }
+
+      .rodape a {
+        color: rgba(241, 245, 249, 0.85);
+        text-decoration: none;
+        transition:
+          color 0.25s ease,
+          padding-left 0.25s ease;
+      }
+
+      .rodape ul a:hover {
+        color: var(--verde-destaque);
+        padding-left: 6px;
+      }
+
+      .rodape__contato li {
+        display: flex;
+        gap: 10px;
+        line-height: 1.5;
+        color: rgba(241, 245, 249, 0.85);
+      }
+
+      .rodape__contato a:hover {
+        color: var(--verde-destaque);
+      }
+
+      /* Redes sociais */
+      .rodape__redes {
+        display: flex;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .rodape__redes a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .rodape__redes a:hover {
+        background: var(--verde-destaque);
+        transform: translateY(-4px);
+      }
+
+      .rodape__redes svg {
+        width: 20px;
+        height: 20px;
+        fill: #fff;
+        transition: fill 0.25s ease;
+      }
+
+      .rodape__redes a:hover svg {
+        fill: var(--verde-escuro);
+      }
+
+      /* Linha de direitos */
+      .rodape__copy {
+          max-width: 1100px;
+          margin: 50px auto 0;
+          padding: 22px 0;
+          border-top: 1px solid rgba(255, 255, 255, 0.15);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+          font-size: .9rem;
+          color: rgba(241, 245, 249, 0.7);
+      }
+
+      .rodape__copy a {
+          color: rgba(241, 245, 249, 0.85);
+          text-decoration: underline;
+          text-underline-offset: 3px;
+      }
+
+      .rodape__copy a:hover {
+          color: var(--verde-destaque);
+      }
+
+      .rodape__separador {
+          opacity: 0.4;
+      }
+
+      /* Responsividade */
+      @media (max-width: 600px) {
+        .privacidade__topo {
+          padding: 44px 0 38px;
+        }
+
+        .privacidade__conteudo {
+          padding: 32px 0 56px;
+        }
+
+        .privacidade__contato-box {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .botoes-flutuantes {
+          bottom: 16px;
+          right: 16px;
+          gap: 10px;
+        }
+
+        .whatsapp-flutuante,
+        #btnVoltar {
+          width: 48px;
+          height: 48px;
+        }
+      }
+      @media (max-width: 860px) {
+        .rodape__container {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .rodape__marca {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .rodape {
+          padding-top: 50px;
+        }
+
+        .rodape__container {
+          grid-template-columns: 1fr;
+          text-align: center;
+          justify-items: center;
+          align-items: center;
+          gap: 34px;
+        }
+
+        .rodape__marca {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .rodape__marca p {
+          margin: 0 auto;
+        }
+
+        .rodape h4::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .rodape__contato li {
+          justify-content: center;
+        }
+
+        .rodape__redes {
+          justify-content: center;
+        }
+
+        .rodape ul a:hover {
+          padding-left: 0;
+        }
+      }
+
+      @media (max-width: 600px) {
+        /* Suas regras existentes da linha do tempo... */
+        .linha-tempo { padding-left: 36px; }
+        .linha-tempo::before { left: 5px; }
+        .periodo::before { left: -36px; width: 22px; height: 22px; border-width: 5px; }
+
+        /* Ajuste do copyright no mobile */
+        .rodape__copy {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .rodape__separador {
+          display: none;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .linha {
+          grid-template-columns: 1fr;
+        }
+
+        .form {
+          padding: 30px 22px;
+        }
+
+        .porque-box {
+          padding: 34px 22px;
+        }
+
+        .secao {
+          padding: 60px 20px;
+        }
+
+        .topo-in {
+          justify-content: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      
+    </style>
+  </head>
+  <body>
+    <!-- Menu cabeçalho -->
+    <header class="topo">
+      <div class="container-header">
+        <a
+          class="logo"
+          href="index.html"
+          aria-label="EcoAmparo – página inicial"
+        >
+          <img
+            src="img/logo-ecoamparo.png"
+            alt="Logo Cooperativa EcoAmparo"
+            onerror="this.style.display = 'none'"
+          />
+        </a>
+        <button
+          class="menu-logo"
+          id="menuBtn"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          Menu
+        </button>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Voltar</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="privacidade">
+      <!-- Cabeçalho da página -->
+      <section class="privacidade__topo">
+        <div class="container">
+          <span class="privacidade__tag">Transparência e LGPD</span>
+          <h1>Política de Privacidade</h1>
+          <p class="privacidade__atualizacao">Última atualização: Dezembro de 2026</p>
+        </div>
+      </section>
+
+      <!-- Corpo do documento -->
+      <section class="privacidade__conteudo">
+        <div class="container">
+          <div class="privacidade__cartao">
+            
+            <p class="texto privacidade__intro">
+              A <strong>Cooperativa EcoAmparo</strong> valoriza a privacidade e a segurança dos dados de todos os visitantes, parceiros e moradores de Amparo e região. Esta Política de Privacidade explica como coletamos, usamos e protegemos suas informações pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 – LGPD).
+            </p>
+
+            <article class="privacidade__bloco">
+              <h2>1. Quais dados coletamos e por quê</h2>
+              <p class="texto">
+                Coletamos apenas os dados estritamente necessários para atender às suas solicitações, agendar coletas e melhorar sua navegação:
+              </p>
+              <ul class="privacidade__lista">
+                <li>
+                  <strong>Nome completo:</strong> para identificar você e personalizar nosso atendimento.
+                </li>
+                <li>
+                  <strong>E-mail e Telefone (WhatsApp):</strong> para responder mensagens enviadas pelo formulário de contato, tirar dúvidas e confirmar agendamentos.
+                </li>
+                <li>
+                  <strong>Endereço completo:</strong> utilizado exclusivamente quando você solicita serviços de coleta seletiva, retirada de materiais recicláveis ou visitas técnicas da cooperativa.
+                </li>
+              </ul>
+            </article>
+
+            <article class="privacidade__bloco">
+              <h2>2. Uso do Formulário de Contato</h2>
+              <p class="texto">
+                Ao preencher nosso formulário de contato, você consente livremente com o envio dessas informações para a equipe da EcoAmparo. Os dados enviados são utilizados apenas para dar retorno à sua solicitação e não são vendidos, alugados ou compartilhados com terceiros para fins comerciais.
+              </p>
+            </article>
+
+            <article class="privacidade__bloco">
+              <h2>3. Uso de Cookies</h2>
+              <p class="texto">
+                Nosso site utiliza cookies — pequenos arquivos salvos no seu navegador — para garantir o bom funcionamento das páginas e entender como os visitantes interagem com nosso conteúdo:
+              </p>
+              <ul class="privacidade__lista">
+                <li>
+                  <strong>Cookies essenciais:</strong> necessários para o funcionamento básico do site e para lembrar sua escolha no aviso de privacidade.
+                </li>
+                <li>
+                  <strong>Cookies de desempenho e estatística:</strong> ajudam a medir quais páginas são mais acessadas para melhorarmos a comunicação ambiental.
+                </li>
+              </ul>
+              <p class="texto">
+                Você pode aceitar, recusar ou revogar o uso de cookies a qualquer momento nas configurações do seu navegador.
+              </p>
+            </article>
+
+            <article class="privacidade__bloco">
+              <h2>4. Armazenamento e Segurança</h2>
+              <p class="texto">
+                Adotamos medidas técnicas e administrativas adequadas para proteger seus dados pessoais contra acessos não autorizados, perda, alteração ou divulgação indevida. Seus dados são mantidos apenas pelo tempo necessário para cumprir a finalidade do atendimento ou exigências legais.
+              </p>
+            </article>
+
+            <article class="privacidade__bloco">
+              <h2>5. Seus Direitos (LGPD)</h2>
+              <p class="texto">
+                Como titular dos dados, você tem o direito de solicitar a qualquer momento:
+              </p>
+              <ul class="privacidade__lista">
+                <li>A confirmação de que tratamos seus dados e o acesso a eles;</li>
+                <li>A correção de dados incompletos, inexatos ou desatualizados;</li>
+                <li>A exclusão dos seus dados pessoais de nossa base de contatos, exceto nos casos em que a lei exigir a guarda.</li>
+              </ul>
+            </article>
+
+            <!-- Caixa de contato para assuntos de privacidade -->
+            <div class="privacidade__contato-box">
+              <h3>Fale com a EcoAmparo sobre seus dados</h3>
+              <p class="texto">
+                Para exercer seus direitos ou tirar dúvidas sobre esta Política de Privacidade, entre em contato pelo nosso canal oficial:
+              </p>
+              <p class="privacidade__email">
+                ✉️ E-mail: <a href="mailto:contato@ecoamparo.com.br">contato@ecoamparo.com.br</a>
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Botões flutuantes -->
+    <div class="botoes-flutuantes">
+      <a href="https://wa.me!" 
+        class="whatsapp-flutuante" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        aria-label="Falar pelo WhatsApp">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="#ffffff" aria-hidden="true">
+          <path d="M16.05 3C8.88 3 3.07 8.81 3.07 15.98c0 2.29.6 4.52 1.73 6.49L3 29l6.71-1.76a12.93 12.93 0 0 0 6.34 1.65h.01c7.17 0 12.98-5.81 12.98-12.98 0-3.47-1.35-6.73-3.8-9.18A12.9 12.9 0 0 0 16.05 3zm0 23.71h-.01a10.74 10.74 0 0 1-5.48-1.5l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.72 10.72 0 0 1-1.64-5.69c0-5.93 4.82-10.75 10.76-10.75 2.87 0 5.57 1.12 7.6 3.15a10.68 10.68 0 0 1 3.15 7.6c0 5.94-4.82 10.73-10.76 10.73zm5.9-8.06c-.32-.16-1.91-.94-2.21-1.05-.3-.11-.51-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.15.32-.38.49-.57.16-.19.22-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.11-1.13 2.7 0 1.59 1.16 3.13 1.32 3.35.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/>
+        </svg>
+      </a>
+
+      <!-- Botão Voltar ao Topo -->
+      <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="rodape" id="contato">
+      <div class="rodape__container">
+        <div class="rodape__marca">
+          <img
+            src="img/logo-ecoamparo.png"
+            alt="Logo Cooperativa EcoAmparo"
+            onerror="this.style.display = 'none'"
+          />
+          <p>
+            Cooperativa de reciclados trabalhando pela conscientização da
+            comunidade e por um futuro mais verde e saudável em Amparo e região.
+          </p>
+          <div class="rodape__redes">
+            <!-- Troque o href pelos links reais -->
+            <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.2 6z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.9a20 20 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1v2.6H7.7v3.3h2.8V22h3z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="WhatsApp" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300a.5.5 0 0 0 0-.5c-.1-.1-.6-1.400-.8-1.900s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navegue</h4>
+          <ul>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+            <li><a href="nossa-historia.html">Nossa história</a></li>
+            <li><a href="coleta-seletiva.html">Coleta seletiva</a></li>
+            <li><a href="educacao-ambiental">Educação Ambiental</a></li>
+            <li><a href="projetos.html">Projetos</a></li>
+            <li><a href="transparencia.html">Transparência</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <ul class="rodape__contato">
+            <!-- Troque pelos dados reais da cooperativa -->
+            <li>📍 <span>Endereço da cooperativa, Amparo – SP</span></li>
+            <li>📞 <a href="tel:+5519000000000">(19) 0000-0000</a></li>
+            <li>
+              ✉️
+              <a href="mailto:contato@ecoamparo.com.br"
+                >contato@ecoamparo.com.br</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rodape__copy">
+        <span>© <span id="ano">2026</span> EcoAmparo – Todos os direitos reservados.</span>
+        <span class="rodape__separador" aria-hidden="true">|</span>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("ano").textContent = new Date().getFullYear();
+
+      const form = document.getElementById("formContato");
+      const msgOk = document.getElementById("msgOk");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        // Enviar os dados com fetch() para o seu serviço de formulário.
+        msgOk.classList.add("visivel");
+        form.reset();
+        msgOk.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // Menu no celular
+      const menuBtn = document.getElementById('menuBtn');
+      const menu = document.getElementById('menu');
+
+      menuBtn.addEventListener('click', () => {
+        const aberto = menu.classList.toggle('aberto');
+        menuBtn.setAttribute('aria-expanded', aberto);
+        menuBtn.textContent = aberto ? 'Fechar' : 'Menu';
+      });
+
+      // Fecha o menu ao clicar em uma seção
+      document.querySelectorAll('#menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.remove('aberto');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.textContent = 'Menu';
+        });
+      });
+
+      // Gravuras: se a imagem carregar, esconde o espaço reservado; se não, mantém o aviso
+      document.querySelectorAll(".gravura img").forEach((img) => {
+        const figura = img.closest(".gravura");
+        const mostrar = () => figura.classList.add("tem-imagem");
+        const esconder = () => {
+          img.style.display = "none";
+        };
+        if (img.complete && img.naturalWidth > 0) mostrar();
+        img.addEventListener("load", mostrar);
+        img.addEventListener("error", esconder);
+      });
+
+      // Botão Voltar ao Topo
+      const btnTopo = document.getElementById('btnTopo');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          btnTopo.classList.add('visivel');
+        } else {
+          btnTopo.classList.remove('visivel');
+        }
+      });
+
+      btnTopo.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+  </body>
+</html>
