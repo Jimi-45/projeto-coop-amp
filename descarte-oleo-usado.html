@@ -552,9 +552,27 @@
         margin: 50px auto 0;
         padding: 22px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.15);
-        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
         font-size: .9rem;
         color: rgba(241, 245, 249, 0.7);
+    }
+
+    .rodape__copy a {
+        color: rgba(241, 245, 249, 0.85);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .rodape__copy a:hover {
+        color: var(--verde-destaque);
+    }
+
+    .rodape__separador {
+        opacity: 0.4;
     }
 
 
@@ -622,6 +640,23 @@
       .rodape__redes { justify-content: center; }
       .rodape ul a:hover { padding-left: 0; }
     }
+
+    @media (max-width: 600px) {
+      /* Suas regras existentes da linha do tempo... */
+      .linha-tempo { padding-left: 36px; }
+      .linha-tempo::before { left: 5px; }
+      .periodo::before { left: -36px; width: 22px; height: 22px; border-width: 5px; }
+
+      /* Ajuste do copyright no mobile */
+      .rodape__copy {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .rodape__separador {
+        display: none;
+      }
+    }
+
 
     @media (max-width: 520px) {
       .rodape__container { grid-template-columns: 1fr; }
@@ -821,7 +856,9 @@
     </div>
 
     <div class="rodape__copy">
-    © <span id="ano">2026</span> EcoAmparo – Todos os direitos reservados.
+      <span>© <span id="ano">2026</span> EcoAmparo – Todos os direitos reservados.</span>
+      <span class="rodape__separador" aria-hidden="true">|</span>
+      <a href="privacidade.html">Política de Privacidade</a>
     </div>
   </footer>
 
