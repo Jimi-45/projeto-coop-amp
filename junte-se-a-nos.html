@@ -477,6 +477,42 @@
       .duvidas a:hover {
         color: var(--branco);
       }
+      .campo-privacidade {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 16px 0 20px;
+        font-size: 0.9rem;
+        color: #333;
+      }
+
+      .campo-privacidade input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        accent-color: var(--verde-medio, #2e7d32);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .campo-privacidade label {
+        cursor: pointer;
+        line-height: 1.4;
+      }
+
+      .campo-privacidade a {
+        color: var(--verde-escuro, #1b5e20);
+        font-weight: 600;
+        text-decoration: underline;
+      }
+
+      /* Estilo visual quando o botão estiver bloqueado */
+      #btnFazerParte:disabled,
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        filter: grayscale(40%);
+      }
 
       /* ===== Botões flutuantes ===== */
       .botoes-flutuantes {
@@ -1120,7 +1156,13 @@
               placeholder="Conte brevemente como gostaria de contribuir ou qual parceria tem em mente"
             ></textarea>
           </div>
-          <button type="submit" class="btn">Quero Fazer Parte</button>
+          <div class="campo-privacidade">
+            <input type="checkbox" id="concordoPrivacidade" required>
+            <label for="concordoPrivacidade">
+              Li e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.
+            </label>
+          </div>
+          <button type="submit" class="btn" disabled>Quero Fazer Parte</button>
           <div class="msg-ok" id="msgOk" role="status">
             Obrigado! Recebemos seus dados e entraremos em contato em breve.
           </div>
@@ -1234,6 +1276,13 @@
 
       const form = document.getElementById("formContato");
       const msgOk = document.getElementById("msgOk");
+      const checkPrivacidade = document.getElementById("concordoPrivacidade");
+      const btnEnviar = form.querySelector('button[type="submit"]');
+
+      // Libera ou bloqueia o botão conforme a marcação do checkbox
+      checkPrivacidade.addEventListener("change", function () {
+        btnEnviar.disabled = !checkPrivacidade.checked;
+      });
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1244,6 +1293,7 @@
         // Enviar os dados com fetch() para o seu serviço de formulário.
         msgOk.classList.add("visivel");
         form.reset();
+        btnEnviar.disabled = true; // Bloqueia o botão novamente após limpar
         msgOk.scrollIntoView({ behavior: "smooth", block: "center" });
       });
 

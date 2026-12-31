@@ -6,7 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>Contato - EcoAmparo</title>
+  <title>Contato | EcoAmparo</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
   <style>
@@ -297,6 +297,41 @@
 
     .feedback-form.visivel {
       display: block;
+    }
+
+    .campo-privacidade {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .campo-privacidade input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--verde-medio, #2e7d32);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .campo-privacidade label {
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .campo-privacidade a {
+      color: var(--verde-escuro, #1b5e20);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    #formContato button[type="submit"]:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(40%);
     }
 
     /* ===== Bloco de Coleta / Atendimento ===== */
@@ -724,8 +759,13 @@
           <label for="mensagem">Mensagem</label>
           <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui..." required></textarea>
         </div>
-
-        <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+        <div class="campo-privacidade">
+          <input type="checkbox" id="concordoPrivacidade" name="concordo_privacidade" required>
+          <label for="concordoPrivacidade">
+            Li e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.
+          </label>
+        </div>
+        <button type="submit" class="btn-enviar" disabled>Enviar Mensagem</button>
         <div class="feedback-form" id="feedbackForm">
           Mensagem registrada! Configure o destino de envio ou utilize nossos canais diretos acima.
         </div>
@@ -858,11 +898,22 @@
     // Validação e feedback visual do formulário
     const formContato = document.getElementById('formContato');
     const feedbackForm = document.getElementById('feedbackForm');
+    const checkPrivacidade = document.getElementById('concordoPrivacidade');
+    const btnEnviar = formContato.querySelector('button[type="submit"]');
+
+    // Habilita ou desabilita o botão conforme a marcação do checkbox
+    checkPrivacidade.addEventListener('change', () => {
+      btnEnviar.disabled = !checkPrivacidade.checked;
+    });
 
     formContato.addEventListener('submit', (evento) => {
       evento.preventDefault();
+      
+      if (!checkPrivacidade.checked) return;
+
       feedbackForm.classList.add('visivel');
       formContato.reset();
+      btnEnviar.disabled = true; // Bloqueia o botão novamente após limpar o formulário
     });
 
     // Botão Voltar ao Topo
