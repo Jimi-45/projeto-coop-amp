@@ -353,7 +353,6 @@
         * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       }
 
-
       /* ===== FOOTER ===== */
       .rodape {
           background: var(--verde-escuro);
@@ -847,21 +846,6 @@
 
     <script>
       document.getElementById("ano").textContent = new Date().getFullYear();
-
-      const form = document.getElementById("formContato");
-      const msgOk = document.getElementById("msgOk");
-
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-        // Enviar os dados com fetch() para o seu serviço de formulário.
-        msgOk.classList.add("visivel");
-        form.reset();
-        msgOk.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
 
       // Menu no celular
       const menuBtn = document.getElementById('menuBtn');

@@ -191,6 +191,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 
+// LIGHTBOX
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxLegenda = document.getElementById('lightboxLegenda');
+const btnFechar = document.getElementById('lightboxFechar');
+
+function abrirLightbox(img) {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    const legenda = img.closest('figure').querySelector('figcaption');
+    lightboxLegenda.textContent = legenda ? legenda.textContent : '';
+    lightbox.classList.add('ativo');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function fecharLightbox() {
+    lightbox.classList.remove('ativo');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.qs__foto img').forEach(img => {
+    img.addEventListener('click', () => abrirLightbox(img));
+});
+
+btnFechar.addEventListener('click', fecharLightbox);
+lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) fecharLightbox();
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharLightbox();
+});
+
+
 //SEÇÃO EMPRESAS PARCEIRAS
 
 // Animação de entrada dos cards ao rolar a página
